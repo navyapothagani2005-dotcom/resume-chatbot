@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Chatbot | Premium AI CV Insights</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(20, 28, 47, 0.45);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --user-bubble-bg: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+            --bot-bubble-bg: rgba(30, 41, 59, 0.7);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 45%);
+        }
+
+        /* Glass Header */
+        header {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(11, 15, 25, 0.7);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: var(--primary-gradient);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .api-key-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 0.85rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .api-key-container:focus-within {
+            border-color: #6366f1;
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+        }
+
+        .api-key-container i {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .api-key-input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            outline: none;
+            font-size: 0.85rem;
+            width: 220px;
+        }
+
+        .api-key-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* App Workspace Layout */
+        main {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            flex-grow: 1;
+            height: calc(100vh - 82px);
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        /* Left Side: Upload Panel */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            height: 100%;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.08);
+        }
+
+        .sidebar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar-title i {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Upload Area */
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 2.25rem 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 255, 255, 0.01);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.04);
+            box-shadow: inset 0 0 15px rgba(99, 102, 241, 0.08);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .upload-zone:hover .upload-icon {
+            transform: translateY(-5px);
+        }
+
+        .upload-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .upload-subtext {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* File Status UI */
+        .file-status-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .file-icon {
+            font-size: 1.5rem;
+            color: #a855f7;
+        }
+
+        .file-details {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .file-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-size {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .parse-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Quick Questions Card */
+        .quick-questions-card {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+            overflow-y: auto;
+        }
+
+        .question-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .question-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateX(4px);
+        }
+
+        .question-btn i {
+            color: #6366f1;
+            font-size: 0.8rem;
+        }
+
+        .question-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* Right Side: Chat Container */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .chat-title-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .chat-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .chat-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .chat-subtitle::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--text-muted);
+        }
+
+        .chat-subtitle.active::before {
+            background-color: var(--success-color);
+            box-shadow: 0 0 8px var(--success-color);
+        }
+
+        /* Message Board */
+        .messages-board {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Custom Scrollbar */
+        .messages-board::-webkit-scrollbar, .questions-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .messages-board::-webkit-scrollbar-track, .questions-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .messages-board::-webkit-scrollbar-thumb, .questions-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .messages-board::-webkit-scrollbar-thumb:hover, .questions-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .message {
+            display: flex;
+            gap: 0.85rem;
+            max-width: 80%;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.95rem;
+        }
+
+        .message.user .message-avatar {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 3px 10px rgba(99, 102, 241, 0.2);
+        }
+
+        .message.bot .message-avatar {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--card-border);
+            color: #a855f7;
+        }
+
+        .message-bubble {
+            padding: 0.85rem 1.1rem;
+            border-radius: 16px;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .message.user .message-bubble {
+            background: var(--user-bubble-bg);
+            color: white;
+            border-top-right-radius: 2px;
+        }
+
+        .message.bot .message-bubble {
+            background: var(--bot-bubble-bg);
+            color: #e5e7eb;
+            border: 1px solid var(--card-border);
+            border-top-left-radius: 2px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-bubble p {
+            margin-bottom: 0.5rem;
+        }
+        .message-bubble p:last-child {
+            margin-bottom: 0;
+        }
+        .message-bubble ul, .message-bubble ol {
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .message-bubble li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Chat Input Area */
+        .chat-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 0.6rem 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-wrapper:focus-within {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+            background: rgba(17, 24, 39, 0.8);
+        }
+
+        .chat-input-field {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-main);
+            flex-grow: 1;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.5rem;
+        }
+
+        .chat-input-field::placeholder {
+            color: var(--text-muted);
+        }
+
+        .send-btn {
+            background: var(--primary-gradient);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Notifications toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(20, 28, 47, 0.95);
+            border-left: 4px solid #6366f1;
+            border-top: 1px solid var(--card-border);
+            border-right: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: var(--text-main);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1000;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        .toast-success {
+            border-left-color: var(--success-color);
+        }
+
+        .toast-error {
+            border-left-color: var(--error-color);
+        }
+
+        /* Intro Screen when no resume */
+        .intro-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .intro-placeholder i {
+            font-size: 3.5rem;
+            margin-bottom: 1.25rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.75;
+        }
+
+        .intro-placeholder h3 {
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .intro-placeholder p {
+            max-width: 320px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+                height: auto;
+                overflow-y: auto;
+            }
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .api-key-container {
+                width: 100%;
+            }
+            .api-key-input {
+                width: 100%;
+            }
+            .sidebar {
+                height: auto;
+            }
+            .chat-container {
+                height: 500px;
+            }
+        }
+
+        /* Tabs & ATS Scoring Dashboard Styling */
+        .right-pane-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(20, 28, 47, 0.4);
+            padding: 0.35rem;
+            border-radius: 14px;
+            border: 1px solid var(--card-border);
+            align-self: flex-start;
+            margin-bottom: 0.25rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.6rem 1.25rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: white;
+            background: var(--primary-gradient);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            flex-grow: 1;
+            height: calc(100% - 60px);
+        }
+
+        .tab-content.active {
+            display: flex;
+        }
+
+        .ats-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .ats-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .ats-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .ats-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .ats-input-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .ats-textarea {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--text-main);
+            padding: 1.25rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: none;
+            height: 160px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .ats-textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
+            background: rgba(17, 24, 39, 0.8);
+        }
+
+        .ats-btn {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+            align-self: flex-start;
+        }
+
+        .ats-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+        }
+
+        .ats-btn:active {
+            transform: translateY(0);
+        }
+
+        .ats-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .ats-dashboard {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 1.5rem;
+            animation: fadeIn 0.5s ease forwards;
+            width: 100%;
+        }
+
+        .ats-score-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.25rem 1.25rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            align-self: start;
+        }
+
+        .circle-gauge {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin-bottom: 1.25rem;
+        }
+
+        .circle-gauge svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .circle-gauge .bg-circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 10;
+        }
+
+        .circle-gauge .progress-circle {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 10;
+            stroke-dasharray: 427;
+            stroke-dashoffset: 427;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+        }
+
+        .circle-gauge .score-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .match-badge {
+            padding: 0.4rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .match-excellent {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
+        }
+
+        .match-good {
+            background: rgba(168, 85, 247, 0.15);
+            color: #a855f7;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
+        }
+
+        .match-moderate {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
+        }
+
+        .match-low {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error-color);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
+        }
+
+        .mode-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .ats-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .ats-detail-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .ats-detail-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .keyword-pill {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .keyword-pill:hover {
+            transform: scale(1.03);
+        }
+
+        .keyword-pill.matched {
+            background: rgba(16, 185, 129, 0.08);
+            color: var(--success-color);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .keyword-pill.missing {
+            background: rgba(239, 68, 68, 0.08);
+            color: var(--error-color);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+
+        .sections-audit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .audit-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            background: rgba(255, 255, 255, 0.01);
+            padding: 0.5rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            font-weight: 500;
+        }
+
+        .audit-item i {
+            font-size: 1rem;
+        }
+
+        .audit-item.found i {
+            color: var(--success-color);
+        }
+
+        .audit-item.missing i {
+            color: var(--error-color);
+        }
+
+        .tips-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tips-list li {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #d1d5db;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .tips-list li::before {
+            content: "\f0eb";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #f59e0b;
+            font-size: 0.85rem;
+        }
+
+        .feedback-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+        }
+
+        .ats-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .ats-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.35;
+        }
+
+        .ats-placeholder h3 {
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .ats-placeholder p {
+            max-width: 340px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .ats-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.25rem;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .ats-loader p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .ats-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(255, 255, 255, 0.05);
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fa-solid fa-comments-dollar"></i>
+            </div>
+            <div class="logo-text">CV-Insight</div>
+        </div>
+        <div class="api-key-container">
+            <i class="fa-solid fa-key" title="Optional Gemini API Key"></i>
+            <input type="password" id="gemini-key" class="api-key-input" placeholder="Enter Gemini API Key (Optional)">
+        </div>
+    </header>
+
+    <main>
+        <!-- Sidebar Panel -->
+        <section class="sidebar">
+            <!-- Upload Card -->
+            <div class="glass-card">
+                <h2 class="sidebar-title">
+                    <i class="fa-solid fa-file-arrow-up"></i> Document Upload
+                </h2>
+                <div class="upload-zone" id="drop-zone">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="upload-text">Drag & Drop Resume</p>
+                    <p class="upload-subtext">Supports PDF, DOCX (Max 10MB)</p>
+                    <input type="file" id="file-input" accept=".pdf, .docx">
+                </div>
+                
+                <!-- File Upload State -->
+                <div class="file-status-box" id="file-status">
+                    <div class="file-info">
+                        <i class="fa-solid fa-file-lines file-icon" id="status-icon"></i>
+                        <div class="file-details">
+                            <div class="file-name" id="status-filename">resume.pdf</div>
+                            <div class="file-size" id="status-filesize">0 KB</div>
+                        </div>
+                    </div>
+                    <div class="parse-badge" id="status-badge">Ready to Chat</div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions Card -->
+            <div class="glass-card quick-questions-card">
+                <h2 class="sidebar-title">
+                    <i class="fa-solid fa-circle-question"></i> Quick Insights
+                </h2>
+                <div class="questions-list" id="questions-list">
+                    <button class="question-btn disabled" onclick="askQuickQuestion('What is the candidate\'s professional experience?')">
+                        <i class="fa-solid fa-briefcase"></i> Professional Experience
+                    </button>
+                    <button class="question-btn disabled" onclick="askQuickQuestion('What are the core technical skills listed?')">
+                        <i class="fa-solid fa-code"></i> Core Skills & Tech
+                    </button>
+                    <button class="question-btn disabled" onclick="askQuickQuestion('What is the educational background?')">
+                        <i class="fa-solid fa-graduation-cap"></i> Education details
+                    </button>
+                    <button class="question-btn disabled" onclick="askQuickQuestion('List any key achievements or projects mentioned.')">
+                        <i class="fa-solid fa-star"></i> Achievements & Projects
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Pane: Tabs Container -->
+        <div class="right-pane-container">
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" id="tab-chat" onclick="switchTab('chat')">
+                    <i class="fa-solid fa-comments"></i> Resume Chat
+                </button>
+                <button class="tab-btn" id="tab-ats" onclick="switchTab('ats')">
+                    <i class="fa-solid fa-gauge-high"></i> ATS Resume Score
+                </button>
+            </div>
+
+            <!-- Tab 1 Content: Chat Panel -->
+            <section class="glass-card chat-container tab-content active" id="chat-content-pane">
+                <div class="chat-header">
+                    <div class="chat-title-info">
+                        <h2 class="chat-title" id="chat-header-title">Resume Assistant</h2>
+                        <div class="chat-subtitle" id="chat-status">Upload a CV to start analysis</div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-robot" style="font-size: 1.5rem; color: #6366f1;"></i>
+                    </div>
+                </div>
+
+                <!-- Messages Grid -->
+                <div class="messages-board" id="messages-board">
+                    <!-- Placeholder when empty -->
+                    <div class="intro-placeholder" id="intro-placeholder">
+                        <i class="fa-solid fa-messages-question"></i>
+                        <h3>Welcome to CV-Insight</h3>
+                        <p>Upload a candidate's resume (PDF or Word) on the left sidebar, then ask questions to search skills, experience, projects, and contact info instantly.</p>
+                    </div>
+                </div>
+
+                <!-- Chat Entry Area -->
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask a question about the resume..." disabled>
+                    <button id="send-btn" class="send-btn" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tab 2 Content: ATS Panel -->
+            <section class="glass-card ats-container tab-content" id="ats-content-pane">
+                <div class="chat-header">
+                    <div class="chat-title-info">
+                        <h2 class="chat-title">ATS Match Scorer</h2>
+                        <div class="chat-subtitle" id="ats-status">Compare CV against job description</div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-gauge-high" style="font-size: 1.5rem; color: #a855f7;"></i>
+                    </div>
+                </div>
+
+                <!-- Input section -->
+                <div class="ats-input-section" id="ats-input-section" style="display: none;">
+                    <textarea id="jd-input" class="ats-textarea" placeholder="Paste the target job description (JD) here to evaluate the ATS compatibility of the candidate's resume..."></textarea>
+                    <button id="ats-calc-btn" class="ats-btn" onclick="calculateATSScore()">
+                        <i class="fa-solid fa-calculator"></i> Analyze Match
+                    </button>
+                </div>
+
+                <!-- Loader -->
+                <div class="ats-loader" id="ats-loader" style="display: none;">
+                    <div class="ats-spinner"></div>
+                    <p>Analyzing alignment & parsing CV metadata...</p>
+                </div>
+
+                <!-- Dashboard (Results) -->
+                <div class="ats-dashboard" id="ats-dashboard" style="display: none;">
+                    <!-- Left circular gauge -->
+                    <div class="ats-score-card">
+                        <div class="circle-gauge">
+                            <svg>
+                                <defs>
+                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#6366f1" />
+                                        <stop offset="50%" stop-color="#a855f7" />
+                                        <stop offset="100%" stop-color="#ec4899" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="bg-circle" cx="75" cy="75" r="68"></circle>
+                                <circle class="progress-circle" id="ats-progress-circle" cx="75" cy="75" r="68"></circle>
+                            </svg>
+                            <div class="score-percentage" id="ats-score-value">0%</div>
+                        </div>
+                        <div class="match-badge" id="ats-match-badge">Moderate Match</div>
+                        <div class="mode-label" id="ats-mode-label">Analysis Mode</div>
+                        <button class="ats-btn" style="margin-top: 1.5rem; font-size: 0.8rem; padding: 0.5rem 1rem;" onclick="resetATS()">
+                            <i class="fa-solid fa-redo"></i> Scan Another JD
+                        </button>
+                    </div>
+
+                    <!-- Details grid -->
+                    <div class="ats-details-grid">
+                        <div class="ats-detail-card" style="grid-column: 1 / -1;">
+                            <h3><i class="fa-solid fa-clipboard-check" style="color: #6366f1;"></i> Executive Match Summary</h3>
+                            <p class="feedback-text" id="ats-feedback"></p>
+                        </div>
+                        
+                        <div class="ats-detail-card">
+                            <h3><i class="fa-solid fa-circle-check" style="color: var(--success-color);"></i> Matched Keywords</h3>
+                            <div class="pill-container" id="ats-matched-keywords">
+                                <!-- pills dynamically filled -->
+                            </div>
+                        </div>
+
+                        <div class="ats-detail-card">
+                            <h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--error-color);"></i> Missing Keywords</h3>
+                            <div class="pill-container" id="ats-missing-keywords">
+                                <!-- pills dynamically filled -->
+                            </div>
+                        </div>
+
+                        <div class="ats-detail-card">
+                            <h3><i class="fa-solid fa-list-check" style="color: #a855f7;"></i> Resume Sections Audit</h3>
+                            <div class="sections-audit-list" id="ats-sections-audit">
+                                <!-- audit items dynamically filled -->
+                            </div>
+                        </div>
+
+                        <div class="ats-detail-card">
+                            <h3><i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i> ATS Tailoring Tips</h3>
+                            <ul class="tips-list" id="ats-tips">
+                                <!-- tips dynamically filled -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Placeholder when no resume uploaded -->
+                <div class="ats-placeholder" id="ats-placeholder">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <h3>Resume Required</h3>
+                    <p>Please upload a resume in the left sidebar to enable ATS Match Scoring.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast-notification">
+        <i class="fa-solid fa-circle-info" id="toast-icon"></i>
+        <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const fileStatus = document.getElementById('file-status');
+        const statusFilename = document.getElementById('status-filename');
+        const statusFilesize = document.getElementById('status-filesize');
+        const statusBadge = document.getElementById('status-badge');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const messagesBoard = document.getElementById('messages-board');
+        const introPlaceholder = document.getElementById('intro-placeholder');
+        const chatStatus = document.getElementById('chat-status');
+        const chatHeaderTitle = document.getElementById('chat-header-title');
+        const geminiKeyInput = document.getElementById('gemini-key');
+        const questionBtns = document.querySelectorAll('.question-btn');
+
+        // Tab Elements
+        const tabChat = document.getElementById('tab-chat');
+        const tabAts = document.getElementById('tab-ats');
+        const chatContentPane = document.getElementById('chat-content-pane');
+        const atsContentPane = document.getElementById('ats-content-pane');
+
+        // ATS Elements
+        const jdInput = document.getElementById('jd-input');
+        const atsCalcBtn = document.getElementById('ats-calc-btn');
+        const atsLoader = document.getElementById('ats-loader');
+        const atsDashboard = document.getElementById('ats-dashboard');
+        const atsPlaceholder = document.getElementById('ats-placeholder');
+        const atsInputSection = document.getElementById('ats-input-section');
+        const atsScoreValue = document.getElementById('ats-score-value');
+        const atsMatchBadge = document.getElementById('ats-match-badge');
+        const atsModeLabel = document.getElementById('ats-mode-label');
+        const atsFeedback = document.getElementById('ats-feedback');
+        const atsMatchedKeywords = document.getElementById('ats-matched-keywords');
+        const atsMissingKeywords = document.getElementById('ats-missing-keywords');
+        const atsSectionsAudit = document.getElementById('ats-sections-audit');
+        const atsTips = document.getElementById('ats-tips');
+        const atsStatus = document.getElementById('ats-status');
+
+        let isResumeUploaded = false;
+
+        // Custom Notification Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toast.className = 'toast';
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.className = 'fa-solid fa-circle-check';
+                toastIcon.style.color = 'var(--success-color)';
+            } else {
+                toast.classList.add('toast-error');
+                toastIcon.className = 'fa-solid fa-circle-exclamation';
+                toastIcon.style.color = 'var(--error-color)';
+            }
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Drag & Drop event handlers
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                handleFileUpload(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        // Send File to Backend API
+        function handleFileUpload(file) {
+            const allowedTypes = ['.pdf', '.docx'];
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+            
+            if (!allowedTypes.includes(ext)) {
+                showToast('Unsupported file type. Please upload a PDF or DOCX file.', 'error');
+                return;
+            }
+
+            if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                showToast('File size is too large. Maximum size allowed is 10MB.', 'error');
+                return;
+            }
+
+            // Update UI upload loading state
+            statusFilename.textContent = file.name;
+            statusFilesize.textContent = formatBytes(file.size);
+            fileStatus.style.display = 'block';
+            statusBadge.textContent = 'Parsing...';
+            statusBadge.style.color = '#a855f7';
+            statusBadge.style.borderColor = 'rgba(168, 85, 247, 0.2)';
+            statusBadge.style.background = 'rgba(168, 85, 247, 0.1)';
+
+            const formData = new FormData();
+            formData.append('resume', file);
+
+            fetch('/upload', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                showToast(data.message, 'success');
+                statusBadge.textContent = 'Parsed Successfully';
+                statusBadge.style.color = 'var(--success-color)';
+                statusBadge.style.borderColor = 'rgba(16, 185, 129, 0.2)';
+                statusBadge.style.background = 'rgba(16, 185, 129, 0.15)';
+                
+                // Activate chat controls
+                isResumeUploaded = true;
+                chatInput.disabled = false;
+                sendBtn.disabled = false;
+                chatInput.placeholder = 'Ask a question about this resume...';
+                chatStatus.textContent = 'Active Analysis: ' + file.name;
+                chatStatus.classList.add('active');
+                chatHeaderTitle.textContent = 'Analyzing Resume';
+
+                // Activate ATS Mode controls
+                atsPlaceholder.style.display = 'none';
+                atsInputSection.style.display = 'flex';
+                atsCalcBtn.disabled = false;
+
+                // Activate quick questions
+                questionBtns.forEach(btn => btn.classList.remove('disabled'));
+
+                // Clear previous messages
+                messagesBoard.innerHTML = '';
+                addMessage('bot', `Hello! I have successfully parsed **${file.name}**. What details or insights would you like to extract from this resume?`);
+            })
+            .catch(err => {
+                console.error(err);
+                showToast(err.message || 'Error occurred while parsing the file.', 'error');
+                statusBadge.textContent = 'Parsing Failed';
+                statusBadge.style.color = 'var(--error-color)';
+                statusBadge.style.borderColor = 'rgba(239, 68, 68, 0.2)';
+                statusBadge.style.background = 'rgba(239, 68, 68, 0.15)';
+                
+                isResumeUploaded = false;
+                chatInput.disabled = true;
+                sendBtn.disabled = true;
+            });
+        }
+
+        // Helper to format bytes to human readable sizes
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Add chat bubbles helper
+        function addMessage(sender, text) {
+            // Remove intro placeholder if present
+            if (introPlaceholder) {
+                introPlaceholder.style.display = 'none';
+            }
+
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+
+            const avatarDiv = document.createElement('div');
+            avatarDiv.classList.add('message-avatar');
+            if (sender === 'user') {
+                avatarDiv.innerHTML = '<i class="fa-solid fa-user"></i>';
+            } else {
+                avatarDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
+            }
+
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.classList.add('message-bubble');
+            
+            // Format text with basic markdown styling
+            bubbleDiv.innerHTML = formatTextMarkdown(text);
+
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(bubbleDiv);
+            messagesBoard.appendChild(messageDiv);
+            messagesBoard.scrollTop = messagesBoard.scrollHeight;
+        }
+
+        // Simple Markdown formatter helper
+        function formatTextMarkdown(text) {
+            // escape HTML tags
+            let clean = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            // Bold (**bold**)
+            clean = clean.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            // Bold italic (***italic***)
+            clean = clean.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
+            // Italic (*italic*)
+            clean = clean.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            // Linebreaks (\n) to <br>
+            clean = clean.replace(/\n/g, '<br>');
+            // List elements (• or -) to styled block elements
+            clean = clean.replace(/•\s*(.*?)(<br>|$)/g, '<div style="margin-left: 10px; margin-bottom: 4px; display: flex; gap: 5px;"><span style="color:#6366f1;">•</span> <span>$1</span></div>');
+            return clean;
+        }
+
+        // Add typing indicator
+        function showTypingIndicator() {
+            const indicatorDiv = document.createElement('div');
+            indicatorDiv.classList.add('message', 'bot', 'typing-indicator-wrapper');
+            indicatorDiv.id = 'typing-indicator';
+
+            const avatarDiv = document.createElement('div');
+            avatarDiv.classList.add('message-avatar');
+            avatarDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
+
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.classList.add('message-bubble');
+            bubbleDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+
+            indicatorDiv.appendChild(avatarDiv);
+            indicatorDiv.appendChild(bubbleDiv);
+            messagesBoard.appendChild(indicatorDiv);
+            messagesBoard.scrollTop = messagesBoard.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typing-indicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        // Chat Submission Logic
+        function sendMessage() {
+            const question = chatInput.value.trim();
+            if (!question || !isResumeUploaded) return;
+
+            addMessage('user', question);
+            chatInput.value = '';
+            
+            showTypingIndicator();
+            
+            const payload = {
+                question: question,
+                api_key: geminiKeyInput.value.trim()
+            };
+
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                removeTypingIndicator();
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                addMessage('bot', data.answer);
+            })
+            .catch(err => {
+                removeTypingIndicator();
+                console.error(err);
+                addMessage('bot', `I'm sorry, I encountered an error: **${err.message || 'Network response failed'}**.`);
+            });
+        }
+
+        // Quick Suggestions trigger
+        function askQuickQuestion(questionText) {
+            if (!isResumeUploaded) return;
+            chatInput.value = questionText;
+            sendMessage();
+        }
+
+        // Event listeners for submit buttons
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Tabs switcher
+        function switchTab(tab) {
+            if (tab === 'chat') {
+                tabChat.classList.add('active');
+                tabAts.classList.remove('active');
+                chatContentPane.classList.add('active');
+                atsContentPane.classList.remove('active');
+            } else {
+                tabChat.classList.remove('active');
+                tabAts.classList.add('active');
+                chatContentPane.classList.remove('active');
+                atsContentPane.classList.add('active');
+            }
+        }
+
+        // ATS calculations trigger
+        function calculateATSScore() {
+            const jd = jdInput.value.trim();
+            if (!jd) {
+                showToast('Please enter a Job Description to compare.', 'error');
+                return;
+            }
+
+            atsInputSection.style.display = 'none';
+            atsLoader.style.display = 'flex';
+            atsDashboard.style.display = 'none';
+
+            const payload = {
+                jd: jd,
+                api_key: geminiKeyInput.value.trim()
+            };
+
+            fetch('/score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(res => res.json())
+            .then(data => {
+                atsLoader.style.display = 'none';
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+
+                atsDashboard.style.display = 'grid';
+                
+                // Animate progress circle SVG
+                const score = data.score;
+                const progressCircle = document.getElementById('ats-progress-circle');
+                progressCircle.style.strokeDashoffset = 427; // Reset offset
+                
+                setTimeout(() => {
+                    const offset = 427 - (427 * score / 100);
+                    progressCircle.style.strokeDashoffset = offset;
+                }, 100);
+
+                // Animate score counter
+                let count = 0;
+                atsScoreValue.textContent = '0%';
+                const interval = setInterval(() => {
+                    if (count >= score) {
+                        clearInterval(interval);
+                        atsScoreValue.textContent = score + '%';
+                    } else {
+                        count++;
+                        atsScoreValue.textContent = count + '%';
+                    }
+                }, 15);
+
+                // Set Badge styles
+                atsMatchBadge.className = 'match-badge';
+                if (score >= 80) {
+                    atsMatchBadge.classList.add('match-excellent');
+                    atsMatchBadge.textContent = 'Excellent Match';
+                } else if (score >= 70) {
+                    atsMatchBadge.classList.add('match-good');
+                    atsMatchBadge.textContent = 'Good Match';
+                } else if (score >= 50) {
+                    atsMatchBadge.classList.add('match-moderate');
+                    atsMatchBadge.textContent = 'Moderate Match';
+                } else {
+                    atsMatchBadge.classList.add('match-low');
+                    atsMatchBadge.textContent = 'Low Match';
+                }
+
+                atsModeLabel.textContent = data.analysis_mode || 'Analysis Mode';
+                atsFeedback.innerHTML = data.feedback.replace(/\n/g, '<br>');
+
+                // Keywords matched pills
+                atsMatchedKeywords.innerHTML = '';
+                if (data.matched_keywords && data.matched_keywords.length > 0) {
+                    data.matched_keywords.forEach(kw => {
+                        atsMatchedKeywords.innerHTML += `<span class="keyword-pill matched"><i class="fa-solid fa-circle-check"></i> ${kw}</span>`;
+                    });
+                } else {
+                    atsMatchedKeywords.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No matching keywords found.</span>';
+                }
+
+                // Keywords missing pills
+                atsMissingKeywords.innerHTML = '';
+                if (data.missing_keywords && data.missing_keywords.length > 0) {
+                    data.missing_keywords.forEach(kw => {
+                        atsMissingKeywords.innerHTML += `<span class="keyword-pill missing"><i class="fa-solid fa-circle-exclamation"></i> ${kw}</span>`;
+                    });
+                } else {
+                    atsMissingKeywords.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No missing keywords detected.</span>';
+                }
+
+                // Section audits
+                atsSectionsAudit.innerHTML = '';
+                const standardSections = ["Experience", "Education", "Skills", "Projects", "Contact Info"];
+                standardSections.forEach(sec => {
+                    const isFound = data.sections_found.includes(sec);
+                    const icon = isFound ? 'fa-circle-check' : 'fa-circle-xmark';
+                    const statusClass = isFound ? 'found' : 'missing';
+                    atsSectionsAudit.innerHTML += `
+                        <div class="audit-item ${statusClass}">
+                            <span>${sec} Section</span>
+                            <i class="fa-solid ${icon}"></i>
+                        </div>
+                    `;
+                });
+
+                // Tailoring tips list
+                atsTips.innerHTML = '';
+                if (data.tailoring_tips && data.tailoring_tips.length > 0) {
+                    data.tailoring_tips.forEach(tip => {
+                        atsTips.innerHTML += `<li>${tip}</li>`;
+                    });
+                } else {
+                    atsTips.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No changes recommended.</span>';
+                }
+
+                atsStatus.textContent = 'ATS compatibility match score: ' + score + '%';
+            })
+            .catch(err => {
+                console.error(err);
+                atsLoader.style.display = 'none';
+                atsInputSection.style.display = 'flex';
+                showToast(err.message || 'ATS score computation failed.', 'error');
+            });
+        }
+
+        // Reset ATS scanner for new JD
+        function resetATS() {
+            atsDashboard.style.display = 'none';
+            atsInputSection.style.display = 'flex';
+            jdInput.value = '';
+            atsStatus.textContent = 'Compare CV against job description';
+        }
+    </script>
+</body>
+</html>
