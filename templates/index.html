@@ -1,1957 +1,1841 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ResumeForge AI | Premium AI CV Insights</title>
-    <!-- Google Fonts -->
+    <title>ResumeMind AI | Smart Resume Intelligence</title>
+    <meta name="description" content="ResumeMind AI – Upload your resume and get instant AI-powered insights, ATS scoring, and career suggestions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for beautiful icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS — DARK MODE (default)
+        ═══════════════════════════════════════════ */
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: rgba(20, 28, 47, 0.45);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --accent-glow: rgba(99, 102, 241, 0.15);
-            --user-bubble-bg: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
-            --bot-bubble-bg: rgba(30, 41, 59, 0.7);
-            --success-color: #10b981;
-            --error-color: #ef4444;
+            --bg:           #0b0f1a;
+            --sidebar-bg:   #0f1525;
+            --card-bg:      rgba(18, 26, 46, 0.7);
+            --card-border:  rgba(255,255,255,0.07);
+            --header-bg:    rgba(11,15,26,0.85);
+            --input-bg:     rgba(15,21,40,0.8);
+
+            --text:         #f1f5f9;
+            --text-muted:   #64748b;
+            --text-sub:     #94a3b8;
+
+            --primary:      #6366f1;
+            --primary-soft: rgba(99,102,241,0.12);
+            --purple:       #a855f7;
+            --pink:         #ec4899;
+            --teal:         #14b8a6;
+            --amber:        #f59e0b;
+            --rose:         #f43f5e;
+            --green:        #10b981;
+            --sky:          #38bdf8;
+            --indigo-soft:  rgba(99,102,241,0.08);
+
+            --gradient:     linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --user-bubble:  linear-gradient(135deg, #4f46e5, #3730a3);
+            --bot-bubble:   rgba(22,32,58,0.8);
+
+            --sidebar-w:    280px;
+            --header-h:     66px;
+            --radius:       16px;
+            --radius-sm:    10px;
+            --shadow:       0 8px 32px rgba(0,0,0,0.3);
         }
 
-        * {
+        /* LIGHT MODE */
+        [data-theme="light"] {
+            --bg:           #f0f4ff;
+            --sidebar-bg:   #ffffff;
+            --card-bg:      rgba(255,255,255,0.9);
+            --card-border:  rgba(0,0,0,0.08);
+            --header-bg:    rgba(255,255,255,0.92);
+            --input-bg:     #ffffff;
+
+            --text:         #1e293b;
+            --text-muted:   #94a3b8;
+            --text-sub:     #64748b;
+
+            --primary-soft: rgba(99,102,241,0.1);
+            --indigo-soft:  rgba(99,102,241,0.06);
+            --bot-bubble:   rgba(241,245,249,0.95);
+            --user-bubble:  linear-gradient(135deg, #6366f1, #4f46e5);
+            --shadow:       0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════ */
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            scroll-behavior: smooth;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.05) 0%, transparent 45%);
+            overflow: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
 
-        /* Glass Header */
+        /* ═══════════════════════════════════════════
+           HEADER
+        ═══════════════════════════════════════════ */
         header {
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(11, 15, 25, 0.7);
+            height: var(--header-h);
+            background: var(--header-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--card-border);
-            padding: 1.25rem 2rem;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            transition: background 0.35s ease, border-color 0.35s ease;
         }
 
-        .logo-container {
+        .logo-wrap {
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
         .logo-icon {
-            background: var(--primary-gradient);
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 1.25rem;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+            color: #fff;
+            font-size: 1rem;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+            flex-shrink: 0;
         }
 
-        .logo-text {
+        .logo-name {
             font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #fff 0%, #9ca3af 100%);
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .api-key-container {
+        .header-right {
             display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--card-border);
-            padding: 0.5rem 0.85rem;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .api-key-container:focus-within {
-            border-color: #6366f1;
-            box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
-        }
-
-        .api-key-container i {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .api-key-input {
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            outline: none;
-            font-size: 0.85rem;
-            width: 220px;
-        }
-
-        .api-key-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        /* App Workspace Layout */
-        main {
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            flex-grow: 1;
-            height: calc(100vh - 82px);
-            max-width: 1600px;
-            margin: 0 auto;
-            width: 100%;
-            padding: 1.5rem;
-            gap: 1.5rem;
-        }
-
-        /* Left Side: Upload Panel */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-            height: 100%;
-        }
-
-        .glass-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 1.5rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .glass-card:hover {
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.08);
-        }
-
-        .sidebar-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .sidebar-title i {
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Upload Area */
-        .upload-zone {
-            border: 2px dashed rgba(255, 255, 255, 0.15);
-            border-radius: 16px;
-            padding: 2.25rem 1.25rem;
-            text-align: center;
-            cursor: pointer;
-            position: relative;
-            background: rgba(255, 255, 255, 0.01);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
             align-items: center;
             gap: 0.75rem;
+        }
+
+        /* Gemini API key input */
+        .api-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 0.45rem 0.85rem;
+            transition: border-color 0.2s;
+        }
+        .api-pill:focus-within { border-color: var(--primary); }
+        .api-pill i { color: var(--text-muted); font-size: 0.82rem; }
+        .api-pill input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 0.82rem;
+            width: 200px;
+        }
+        .api-pill input::placeholder { color: var(--text-muted); }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        /* ═══════════════════════════════════════════
+           APP LAYOUT
+        ═══════════════════════════════════════════ */
+        .app-layout {
+            display: flex;
+            height: calc(100vh - var(--header-h));
+            margin-top: var(--header-h);
+            overflow: hidden;
+        }
+
+        /* ═══════════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════════ */
+        .sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: background 0.35s ease, border-color 0.35s ease;
+            padding-bottom: 1rem;
+        }
+
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-track { background: transparent; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+        [data-theme="light"] .sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); }
+
+        /* Sidebar group labels */
+        .sidebar-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            padding: 1.1rem 1.25rem 0.4rem;
+        }
+
+        /* ─── Upload zone ─── */
+        .upload-section {
+            padding: 1rem 1rem 0.5rem;
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(99,102,241,0.25);
+            border-radius: var(--radius);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            background: var(--indigo-soft);
+            transition: all 0.3s ease;
+            position: relative;
         }
 
         .upload-zone:hover, .upload-zone.dragover {
-            border-color: #6366f1;
-            background: rgba(99, 102, 241, 0.04);
-            box-shadow: inset 0 0 15px rgba(99, 102, 241, 0.08);
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            box-shadow: 0 0 18px rgba(99,102,241,0.1);
         }
 
-        .upload-icon {
-            font-size: 2.5rem;
-            background: var(--primary-gradient);
+        .upload-zone .upl-icon {
+            font-size: 1.75rem;
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 0.25rem;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
             transition: transform 0.3s ease;
         }
 
-        .upload-zone:hover .upload-icon {
-            transform: translateY(-5px);
+        .upload-zone:hover .upl-icon { transform: translateY(-4px); }
+
+        .upload-zone .upl-text {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
         }
 
-        .upload-text {
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .upload-subtext {
-            font-size: 0.75rem;
+        .upload-zone .upl-sub {
+            font-size: 0.72rem;
             color: var(--text-muted);
+            margin-top: 0.2rem;
         }
 
-        #file-input {
-            display: none;
-        }
+        #file-input { display: none; }
 
-        /* File Status UI */
+        /* File status badge */
         .file-status-box {
             display: none;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 1rem;
-            margin-top: 1rem;
-        }
-
-        .file-info {
-            display: flex;
+            margin: 0.6rem 0 0;
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.2);
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            gap: 0.6rem;
             align-items: center;
-            gap: 0.75rem;
         }
 
-        .file-icon {
-            font-size: 1.5rem;
-            color: #a855f7;
-        }
-
-        .file-details {
-            flex-grow: 1;
-            overflow: hidden;
-        }
-
-        .file-name {
-            font-size: 0.85rem;
+        .file-status-box .fs-icon { color: var(--purple); font-size: 1.1rem; }
+        .file-status-box .fs-name {
+            font-size: 0.78rem;
             font-weight: 600;
+            color: var(--text);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 140px;
         }
-
-        .file-size {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .parse-badge {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success-color);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            align-self: flex-start;
-            margin-top: 0.5rem;
-            display: inline-block;
-        }
-
-        /* Quick Questions Card */
-        .quick-questions-card {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .questions-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-top: 0.5rem;
-            overflow-y: auto;
-        }
-
-        .question-btn {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            color: var(--text-main);
-            padding: 0.85rem 1rem;
-            border-radius: 12px;
-            text-align: left;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .question-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(99, 102, 241, 0.4);
-            transform: translateX(4px);
-        }
-
-        .question-btn i {
-            color: #6366f1;
-            font-size: 0.8rem;
-        }
-
-        .question-btn.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        /* Right Side: Chat Container */
-        .chat-container {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-
-        .chat-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .chat-title-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .chat-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.35rem;
+        .file-status-box .fs-badge {
+            font-size: 0.65rem;
             font-weight: 700;
-        }
-
-        .chat-subtitle {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .chat-subtitle::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--text-muted);
-        }
-
-        .chat-subtitle.active::before {
-            background-color: var(--success-color);
-            box-shadow: 0 0 8px var(--success-color);
-        }
-
-        /* Message Board */
-        .messages-board {
-            flex-grow: 1;
-            overflow-y: auto;
-            padding-right: 0.5rem;
-            margin-bottom: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.25rem;
-        }
-
-        /* Custom Scrollbar */
-        .messages-board::-webkit-scrollbar, .questions-list::-webkit-scrollbar {
-            width: 6px;
-        }
-        .messages-board::-webkit-scrollbar-track, .questions-list::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .messages-board::-webkit-scrollbar-thumb, .questions-list::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-        }
-        .messages-board::-webkit-scrollbar-thumb:hover, .questions-list::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .message {
-            display: flex;
-            gap: 0.85rem;
-            max-width: 80%;
-            animation: fadeIn 0.4s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .message.user {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-
-        .message.bot {
-            align-self: flex-start;
-        }
-
-        .message-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            padding: 0.18rem 0.45rem;
+            border-radius: 6px;
+            background: rgba(16,185,129,0.15);
+            color: var(--green);
+            border: 1px solid rgba(16,185,129,0.2);
+            margin-left: auto;
             flex-shrink: 0;
-            font-size: 0.95rem;
         }
 
-        .message.user .message-avatar {
-            background: var(--primary-gradient);
-            color: white;
-            box-shadow: 0 3px 10px rgba(99, 102, 241, 0.2);
-        }
-
-        .message.bot .message-avatar {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--card-border);
-            color: #a855f7;
-        }
-
-        .message-bubble {
-            padding: 0.85rem 1.1rem;
-            border-radius: 16px;
-            font-size: 0.92rem;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .message.user .message-bubble {
-            background: var(--user-bubble-bg);
-            color: white;
-            border-top-right-radius: 2px;
-        }
-
-        .message.bot .message-bubble {
-            background: var(--bot-bubble-bg);
-            color: #e5e7eb;
-            border: 1px solid var(--card-border);
-            border-top-left-radius: 2px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .message-bubble p {
-            margin-bottom: 0.5rem;
-        }
-        .message-bubble p:last-child {
-            margin-bottom: 0;
-        }
-        .message-bubble ul, .message-bubble ol {
-            margin-left: 1.25rem;
-            margin-top: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .message-bubble li {
-            margin-bottom: 0.25rem;
-        }
-
-        /* Typing indicator */
-        .typing-indicator {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 0.25rem 0.5rem;
-        }
-
-        .typing-dot {
-            width: 6px;
-            height: 6px;
-            background: var(--text-muted);
-            border-radius: 50%;
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
-
-        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes typingBounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-
-        /* Chat Input Area */
-        .chat-input-wrapper {
+        /* ─── Nav items ─── */
+        .nav-item {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            background: rgba(17, 24, 39, 0.6);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 0.6rem 0.75rem;
-            transition: all 0.3s ease;
-        }
-
-        .chat-input-wrapper:focus-within {
-            border-color: #6366f1;
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
-            background: rgba(17, 24, 39, 0.8);
-        }
-
-        .chat-input-field {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-main);
-            flex-grow: 1;
-            font-size: 0.95rem;
-            padding: 0.4rem 0.5rem;
-        }
-
-        .chat-input-field::placeholder {
-            color: var(--text-muted);
-        }
-
-        .send-btn {
-            background: var(--primary-gradient);
-            border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            color: white;
+            padding: 0.7rem 1.25rem;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-            transition: all 0.25s ease;
-        }
-
-        .send-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 18px rgba(99, 102, 241, 0.4);
-        }
-
-        .send-btn:active {
-            transform: scale(0.95);
-        }
-
-        .send-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* Notifications toast */
-        .toast {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: rgba(20, 28, 47, 0.95);
-            border-left: 4px solid #6366f1;
-            border-top: 1px solid var(--card-border);
-            border-right: 1px solid var(--card-border);
-            border-bottom: 1px solid var(--card-border);
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            color: var(--text-main);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            z-index: 1000;
-            transform: translateY(150%);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .toast.show {
-            transform: translateY(0);
-        }
-
-        .toast-success {
-            border-left-color: var(--success-color);
-        }
-
-        .toast-error {
-            border-left-color: var(--error-color);
-        }
-
-        /* Intro Screen when no resume */
-        .intro-placeholder {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            animation: fadeIn 0.5s ease;
-        }
-
-        .intro-placeholder i {
-            font-size: 3.5rem;
-            margin-bottom: 1.25rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.75;
-        }
-
-        .intro-placeholder h3 {
-            color: var(--text-main);
-            font-family: 'Outfit', sans-serif;
-            margin-bottom: 0.5rem;
-            font-size: 1.25rem;
-        }
-
-        .intro-placeholder p {
-            max-width: 320px;
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 900px) {
-            main {
-                grid-template-columns: 1fr;
-                height: auto;
-                overflow-y: auto;
-            }
-            header {
-                flex-direction: column;
-                gap: 1rem;
-                padding: 1rem;
-            }
-            .api-key-container {
-                width: 100%;
-            }
-            .api-key-input {
-                width: 100%;
-            }
-            .sidebar {
-                height: auto;
-            }
-            .chat-container {
-                height: 500px;
-            }
-        }
-
-        /* ===== Section Illustrated Cards ===== */
-        .section-cards-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-            margin-top: 0.5rem;
-        }
-
-        .section-card {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            padding: 0.85rem 1rem;
-            border-radius: 14px;
-            cursor: pointer;
-            border: 1px solid rgba(255,255,255,0.07);
-            background: rgba(255, 255, 255, 0.02);
-            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 0;
+            transition: all 0.2s ease;
             position: relative;
-            overflow: hidden;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin: 0 0.5rem;
+            border-radius: var(--radius-sm);
         }
 
-        .section-card::before {
+        .nav-item:hover {
+            color: var(--text);
+            background: var(--primary-soft);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-soft);
+            font-weight: 600;
+        }
+
+        .nav-item.active::before {
             content: '';
             position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 14px;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: var(--gradient);
+            border-radius: 0 3px 3px 0;
         }
 
-        .section-card:hover {
-            transform: translateX(5px);
-            border-color: rgba(255,255,255,0.14);
-            box-shadow: 0 6px 24px rgba(0,0,0,0.18);
-        }
-
-        .section-card:hover::before {
-            opacity: 1;
-        }
-
-        .section-card.disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        /* Icon illustration bubble */
-        .section-icon-wrap {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
+        .nav-item .nav-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
             flex-shrink: 0;
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease;
         }
 
-        .section-card:hover .section-icon-wrap {
-            transform: scale(1.12) rotate(-4deg);
+        .nav-item:hover .nav-icon { transform: scale(1.1); }
+
+        /* Nav icon color themes */
+        .nav-item.ni-upload .nav-icon  { background: rgba(99,102,241,0.15); color: #818cf8; }
+        .nav-item.ni-score .nav-icon   { background: rgba(168,85,247,0.15); color: var(--purple); }
+        .nav-item.ni-suggest .nav-icon { background: rgba(245,158,11,0.15); color: var(--amber); }
+        .nav-item.ni-ats .nav-icon     { background: rgba(20,184,166,0.15); color: var(--teal); }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--card-border);
+            margin: 0.6rem 1.25rem;
         }
 
-        .section-card-text {
+        /* ─── Section quick links ─── */
+        .section-link {
             display: flex;
-            flex-direction: column;
-            gap: 0.15rem;
-            flex-grow: 1;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.6rem 1.25rem;
+            margin: 0 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.22s ease;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-sub);
         }
 
-        .section-card-title {
-            font-size: 0.88rem;
+        .section-link:hover { color: var(--text); background: var(--primary-soft); }
+        .section-link.disabled { opacity: 0.4; pointer-events: none; cursor: not-allowed; }
+
+        .section-link .sl-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .section-link:hover .sl-icon { transform: scale(1.12) rotate(-4deg); }
+
+        /* Section icon colors */
+        .sl-exp  .sl-icon { background: rgba(99,102,241,0.15); color: #818cf8; }
+        .sl-edu  .sl-icon { background: rgba(20,184,166,0.15); color: var(--teal); }
+        .sl-proj .sl-icon { background: rgba(236,72,153,0.15); color: var(--pink); }
+        .sl-ach  .sl-icon { background: rgba(245,158,11,0.15); color: var(--amber); }
+        .sl-ski  .sl-icon { background: rgba(168,85,247,0.15); color: var(--purple); }
+        .sl-cert .sl-icon { background: rgba(56,189,248,0.15); color: var(--sky); }
+        .sl-lang .sl-icon { background: rgba(16,185,129,0.15); color: var(--green); }
+        .sl-cont .sl-icon { background: rgba(244,63,94,0.15);  color: var(--rose); }
+
+        /* ─── Download Report button ─── */
+        .download-btn {
+            margin: 0.75rem 1rem 0;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--gradient);
+            border: none;
+            color: #fff;
+            font-size: 0.82rem;
             font-weight: 600;
-            color: var(--text-main);
-            letter-spacing: 0.01em;
-        }
-
-        .section-card-sub {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-        }
-
-        .section-card-arrow {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.3);
             transition: all 0.25s ease;
-            transform: translateX(-4px);
+            opacity: 0.5;
+            pointer-events: none;
         }
 
-        .section-card:hover .section-card-arrow {
+        .download-btn.enabled {
             opacity: 1;
-            transform: translateX(0);
+            pointer-events: auto;
         }
 
-        /* Individual card color themes */
-        .sc-experience .section-icon-wrap {
-            background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(79,70,229,0.15));
-            color: #818cf8;
-            box-shadow: 0 0 12px rgba(99,102,241,0.15);
+        .download-btn.enabled:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99,102,241,0.45);
         }
-        .sc-experience:hover { background: rgba(99,102,241,0.06); border-color: rgba(99,102,241,0.25); }
 
-        .sc-skills .section-icon-wrap {
-            background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(139,92,246,0.15));
-            color: #c084fc;
-            box-shadow: 0 0 12px rgba(168,85,247,0.15);
-        }
-        .sc-skills:hover { background: rgba(168,85,247,0.06); border-color: rgba(168,85,247,0.25); }
-
-        .sc-education .section-icon-wrap {
-            background: linear-gradient(135deg, rgba(20,184,166,0.25), rgba(13,148,136,0.15));
-            color: #2dd4bf;
-            box-shadow: 0 0 12px rgba(20,184,166,0.15);
-        }
-        .sc-education:hover { background: rgba(20,184,166,0.06); border-color: rgba(20,184,166,0.25); }
-
-        .sc-achievements .section-icon-wrap {
-            background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(217,119,6,0.15));
-            color: #fbbf24;
-            box-shadow: 0 0 12px rgba(245,158,11,0.15);
-        }
-        .sc-achievements:hover { background: rgba(245,158,11,0.06); border-color: rgba(245,158,11,0.25); }
-
-        .sc-projects .section-icon-wrap {
-            background: linear-gradient(135deg, rgba(236,72,153,0.25), rgba(219,39,119,0.15));
-            color: #f472b6;
-            box-shadow: 0 0 12px rgba(236,72,153,0.15);
-        }
-        .sc-projects:hover { background: rgba(236,72,153,0.06); border-color: rgba(236,72,153,0.25); }
-
-        /* Tabs & ATS Scoring Dashboard Styling */
-        .right-pane-container {
+        /* ═══════════════════════════════════════════
+           MAIN CONTENT PANE
+        ═══════════════════════════════════════════ */
+        .main-pane {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            transition: background 0.35s ease;
         }
 
-        .tabs-nav {
+        /* ─── Tabs nav ─── */
+        .tabs-bar {
             display: flex;
-            gap: 0.5rem;
-            background: rgba(20, 28, 47, 0.4);
-            padding: 0.35rem;
-            border-radius: 14px;
-            border: 1px solid var(--card-border);
-            align-self: flex-start;
-            margin-bottom: 0.25rem;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.75rem 1.5rem 0;
+            border-bottom: 1px solid var(--card-border);
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
         }
 
         .tab-btn {
-            background: transparent;
+            padding: 0.55rem 1.1rem;
             border: none;
+            background: transparent;
             color: var(--text-muted);
-            padding: 0.6rem 1.25rem;
-            border-radius: 10px;
             font-size: 0.85rem;
             font-weight: 600;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
         }
 
-        .tab-btn:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.03);
-        }
-
+        .tab-btn:hover { color: var(--text); }
         .tab-btn.active {
-            color: white;
-            background: var(--primary-gradient);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--primary-soft);
         }
 
-        .tab-content {
+        /* ─── Tab content panels ─── */
+        .tab-panel {
             display: none;
-            flex-grow: 1;
-            height: calc(100% - 60px);
+            flex: 1;
+            overflow: hidden;
         }
+        .tab-panel.active { display: flex; flex-direction: column; }
 
-        .tab-content.active {
-            display: flex;
-        }
-
-        .ats-container {
+        /* ═══════════════════════════════════════════
+           CHAT PANEL
+        ═══════════════════════════════════════════ */
+        .chat-panel {
+            flex: 1;
             display: flex;
             flex-direction: column;
-            height: 100%;
+            overflow: hidden;
+            padding: 1.25rem 1.5rem 0;
+        }
+
+        .chat-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .chat-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chat-panel-title .ai-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.35);
+        }
+
+        .chat-panel-title .title-text h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .chat-panel-title .title-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .status-dot.live {
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 6px var(--green); }
+            50%       { box-shadow: 0 0 14px var(--green); }
+        }
+
+        /* Messages area */
+        .messages-area {
+            flex: 1;
             overflow-y: auto;
-            padding-right: 0.5rem;
-        }
-
-        .ats-container::-webkit-scrollbar {
-            width: 6px;
-        }
-        .ats-container::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .ats-container::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-        }
-
-        .ats-input-section {
+            padding-right: 0.35rem;
             display: flex;
             flex-direction: column;
             gap: 1rem;
-            margin-bottom: 1.5rem;
-            width: 100%;
-            animation: fadeIn 0.4s ease forwards;
         }
 
-        .ats-textarea {
-            background: rgba(17, 24, 39, 0.6);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            color: var(--text-main);
-            padding: 1.25rem;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            resize: none;
-            height: 160px;
-            outline: none;
-            transition: all 0.3s ease;
-        }
+        .messages-area::-webkit-scrollbar { width: 5px; }
+        .messages-area::-webkit-scrollbar-track { background: transparent; }
+        .messages-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        [data-theme="light"] .messages-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); }
 
-        .ats-textarea:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.15);
-            background: rgba(17, 24, 39, 0.8);
-        }
-
-        .ats-btn {
-            background: var(--primary-gradient);
-            border: none;
-            color: white;
-            padding: 0.85rem 1.75rem;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
-            align-self: flex-start;
-        }
-
-        .ats-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
-        }
-
-        .ats-btn:active {
-            transform: translateY(0);
-        }
-
-        .ats-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .ats-dashboard {
-            display: grid;
-            grid-template-columns: 260px 1fr;
-            gap: 1.5rem;
-            animation: fadeIn 0.5s ease forwards;
-            width: 100%;
-        }
-
-        .ats-score-card {
+        /* Welcome placeholder */
+        .welcome-placeholder {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 2.25rem 1.25rem;
+            flex: 1;
             text-align: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            align-self: start;
+            padding: 2rem;
+            gap: 1rem;
+            animation: fadeUp 0.6s ease;
+        }
+
+        .welcome-placeholder .wp-icon {
+            width: 70px; height: 70px;
+            border-radius: 20px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 28px rgba(99,102,241,0.35);
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-placeholder h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .welcome-placeholder p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            max-width: 360px;
+            line-height: 1.6;
+        }
+
+        /* Suggestion chips */
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .chip {
+            padding: 0.45rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-sub);
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        /* Message bubbles */
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 82%;
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user { align-self: flex-end; flex-direction: row-reverse; }
+        .message.bot  { align-self: flex-start; }
+
+        .msg-avatar {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+        }
+
+        .message.user .msg-avatar {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(99,102,241,0.25);
+        }
+        .message.bot .msg-avatar {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--purple);
+        }
+
+        .msg-bubble {
+            padding: 0.8rem 1.1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            word-break: break-word;
+        }
+
+        .message.user .msg-bubble {
+            background: var(--user-bubble);
+            color: #fff;
+            border-top-right-radius: 3px;
+        }
+        .message.bot .msg-bubble {
+            background: var(--bot-bubble);
+            color: var(--text);
+            border: 1px solid var(--card-border);
+            border-top-left-radius: 3px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Typing indicator */
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 0.2rem 0.3rem;
+        }
+        .typing-dots span {
+            width: 6px; height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typeBounce 1.4s infinite both;
+        }
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typeBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40%            { transform: scale(1); opacity: 1; }
+        }
+
+        /* ─── Chat input ─── */
+        .chat-input-area {
+            padding: 1rem 0 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 0.5rem 0.6rem 0.5rem 1rem;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1), var(--shadow);
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 0.93rem;
+            padding: 0.4rem 0;
+        }
+        .input-wrapper input::placeholder { color: var(--text-muted); }
+        .input-wrapper input:disabled { cursor: not-allowed; }
+
+        .send-btn {
+            width: 40px; height: 40px;
+            border-radius: 11px;
+            background: var(--gradient);
+            border: none;
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 3px 12px rgba(99,102,241,0.3);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .send-btn:hover { transform: scale(1.06); box-shadow: 0 4px 16px rgba(99,102,241,0.45); }
+        .send-btn:active { transform: scale(0.95); }
+        .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* ═══════════════════════════════════════════
+           ATS PANEL
+        ═══════════════════════════════════════════ */
+        .ats-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem;
+            gap: 1.25rem;
+        }
+
+        .ats-panel::-webkit-scrollbar { width: 5px; }
+        .ats-panel::-webkit-scrollbar-track { background: transparent; }
+        .ats-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        [data-theme="light"] .ats-panel::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); }
+
+        .ats-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .ats-panel-header .ath-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(20,184,166,0.25), rgba(13,148,136,0.15));
+            color: var(--teal);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .ats-panel-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        .ats-panel-header p { font-size: 0.78rem; color: var(--text-muted); }
+
+        /* ATS empty state */
+        .ats-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            text-align: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            padding: 3rem;
+            animation: fadeUp 0.5s ease;
+        }
+        .ats-empty i { font-size: 3.5rem; opacity: 0.2; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .ats-empty h3 { color: var(--text); font-family: 'Outfit', sans-serif; }
+        .ats-empty p { font-size: 0.85rem; max-width: 300px; line-height: 1.55; }
+
+        /* JD textarea */
+        .ats-textarea {
+            width: 100%;
+            height: 150px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            color: var(--text);
+            padding: 1rem 1.1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .ats-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .ats-textarea::placeholder { color: var(--text-muted); }
+
+        .ats-analyze-btn {
+            align-self: flex-start;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            background: var(--gradient);
+            border: none;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+            transition: all 0.25s ease;
+        }
+        .ats-analyze-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99,102,241,0.45); }
+        .ats-analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        /* ATS spinner loader */
+        .ats-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3rem;
+        }
+        .ats-spinner {
+            width: 44px; height: 44px;
+            border: 4px solid rgba(255,255,255,0.06);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            box-shadow: 0 0 14px rgba(99,102,241,0.2);
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .ats-loader p { font-size: 0.875rem; color: var(--text-muted); }
+
+        /* ATS dashboard results */
+        .ats-dashboard {
+            display: none;
+            gap: 1.25rem;
+            flex-direction: column;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .ats-top-row {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 1.25rem;
+        }
+
+        /* Score gauge */
+        .score-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.75rem;
         }
 
         .circle-gauge {
             position: relative;
-            width: 150px;
-            height: 150px;
-            margin-bottom: 1.25rem;
+            width: 130px; height: 130px;
         }
-
-        .circle-gauge svg {
-            width: 100%;
-            height: 100%;
-            transform: rotate(-90deg);
-        }
-
-        .circle-gauge .bg-circle {
+        .circle-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .circle-gauge .bg-c { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 9; }
+        .circle-gauge .prog-c {
             fill: none;
-            stroke: rgba(255, 255, 255, 0.05);
-            stroke-width: 10;
-        }
-
-        .circle-gauge .progress-circle {
-            fill: none;
-            stroke: url(#scoreGradient);
-            stroke-width: 10;
-            stroke-dasharray: 427;
-            stroke-dashoffset: 427;
+            stroke: url(#sg);
+            stroke-width: 9;
+            stroke-dasharray: 365;
+            stroke-dashoffset: 365;
             stroke-linecap: round;
-            transition: stroke-dashoffset 1.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.1,0.8,0.25,1);
         }
-
-        .circle-gauge .score-percentage {
+        .circle-gauge .score-num {
             position: absolute;
-            top: 50%;
-            left: 50%;
+            top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 2rem;
-            font-weight: 700;
             font-family: 'Outfit', sans-serif;
-            background: var(--primary-gradient);
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .match-badge {
-            padding: 0.4rem 0.85rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 0.5rem;
-            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
         }
+        .match-excellent { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+        .match-good      { background: rgba(168,85,247,0.12); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
+        .match-moderate  { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+        .match-low       { background: rgba(239,68,68,0.12);  color: #ef4444;      border: 1px solid rgba(239,68,68,0.2); }
 
-        .match-excellent {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--success-color);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);
-        }
-
-        .match-good {
-            background: rgba(168, 85, 247, 0.15);
-            color: #a855f7;
-            border: 1px solid rgba(168, 85, 247, 0.2);
-            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
-        }
-
-        .match-moderate {
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-            border: 1px solid rgba(245, 158, 11, 0.2);
-            box-shadow: 0 0 10px rgba(245, 158, 11, 0.1);
-        }
-
-        .match-low {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--error-color);
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
-        }
-
-        .mode-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .ats-details-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-        }
-
-        .ats-detail-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .ats-detail-card h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--card-border);
-            padding-bottom: 0.5rem;
-        }
-
-        .pill-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .keyword-pill {
-            font-size: 0.8rem;
-            padding: 0.4rem 0.75rem;
+        .rescan-btn {
+            font-size: 0.78rem;
+            padding: 0.4rem 0.9rem;
             border-radius: 8px;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-weight: 500;
-            transition: transform 0.2s ease;
+            background: var(--primary-soft);
+            border: 1px solid rgba(99,102,241,0.2);
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
+        .rescan-btn:hover { background: var(--primary); color: #fff; }
 
-        .keyword-pill:hover {
-            transform: scale(1.03);
-        }
-
-        .keyword-pill.matched {
-            background: rgba(16, 185, 129, 0.08);
-            color: var(--success-color);
-            border: 1px solid rgba(16, 185, 129, 0.15);
-        }
-
-        .keyword-pill.missing {
-            background: rgba(239, 68, 68, 0.08);
-            color: var(--error-color);
-            border: 1px solid rgba(239, 68, 68, 0.15);
-        }
-
-        .sections-audit-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-
-        .audit-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            background: rgba(255, 255, 255, 0.01);
-            padding: 0.5rem 0.85rem;
-            border-radius: 10px;
+        /* ATS summary card */
+        .ats-summary-card {
+            background: var(--card-bg);
             border: 1px solid var(--card-border);
-            font-weight: 500;
-        }
-
-        .audit-item i {
-            font-size: 1rem;
-        }
-
-        .audit-item.found i {
-            color: var(--success-color);
-        }
-
-        .audit-item.missing i {
-            color: var(--error-color);
-        }
-
-        .tips-list {
-            list-style: none;
+            border-radius: var(--radius);
+            padding: 1.5rem;
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
         }
+        .ats-summary-card h3 { font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 700; display: flex; gap: 0.5rem; align-items: center; }
+        .ats-summary-card p { font-size: 0.875rem; line-height: 1.6; color: var(--text-sub); }
 
-        .tips-list li {
-            font-size: 0.85rem;
-            line-height: 1.5;
-            color: #d1d5db;
-            position: relative;
-            padding-left: 1.5rem;
+        /* ATS detail grid */
+        .ats-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
 
+        .detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+        .detail-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .pill-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .kw-pill {
+            font-size: 0.76rem;
+            padding: 0.3rem 0.65rem;
+            border-radius: 7px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .kw-pill.hit  { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.18); }
+        .kw-pill.miss { background: rgba(239,68,68,0.1);  color: #ef4444;      border: 1px solid rgba(239,68,68,0.18); }
+
+        .audit-list { display: flex; flex-direction: column; gap: 0.4rem; }
+        .audit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: rgba(255,255,255,0.01);
+            font-weight: 500;
+        }
+        .audit-row.found i { color: var(--green); }
+        .audit-row.missing i { color: #ef4444; }
+
+        .tips-list { display: flex; flex-direction: column; gap: 0.6rem; }
+        .tips-list li {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: var(--text-sub);
+            padding-left: 1.4rem;
+            position: relative;
+        }
         .tips-list li::before {
             content: "\f0eb";
             font-family: "Font Awesome 6 Free";
             font-weight: 900;
             position: absolute;
-            left: 0;
-            top: 2px;
-            color: #f59e0b;
-            font-size: 0.85rem;
+            left: 0; top: 1px;
+            color: var(--amber);
+            font-size: 0.78rem;
         }
 
-        .feedback-text {
-            font-size: 0.9rem;
-            line-height: 1.6;
-            color: #e5e7eb;
+        /* AI Score / Suggestions panels */
+        .info-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem;
         }
+        .info-panel .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .info-panel .panel-head .ph-icon {
+            width: 42px; height: 42px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+        }
+        .info-panel .panel-head h2 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 700; }
+        .info-panel .panel-head p  { font-size: 0.76rem; color: var(--text-muted); }
 
-        .ats-placeholder {
+        .placeholder-empty {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            flex: 1;
             text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-muted);
-            animation: fadeIn 0.4s ease;
+            gap: 0.75rem;
+            padding: 3rem;
         }
+        .placeholder-empty i { font-size: 3rem; opacity: 0.18; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .placeholder-empty h3 { font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--text); }
+        .placeholder-empty p { font-size: 0.82rem; color: var(--text-muted); max-width: 280px; line-height: 1.55; }
 
-        .ats-placeholder i {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.35;
-        }
-
-        .ats-placeholder h3 {
-            color: var(--text-main);
-            font-family: 'Outfit', sans-serif;
-            margin-bottom: 0.5rem;
-            font-size: 1.25rem;
-        }
-
-        .ats-placeholder p {
-            max-width: 340px;
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-
-        .ats-loader {
+        /* ═══════════════════════════════════════════
+           TOAST
+        ═══════════════════════════════════════════ */
+        .toast {
+            position: fixed;
+            bottom: 1.75rem;
+            right: 1.75rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 0.9rem 1.4rem;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 1.25rem;
-            padding: 4rem 2rem;
-            animation: fadeIn 0.3s ease;
+            gap: 0.7rem;
+            color: var(--text);
+            font-size: 0.875rem;
+            box-shadow: 0 10px 32px rgba(0,0,0,0.25);
+            z-index: 999;
+            transform: translateY(160%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+        .toast.show { transform: translateY(0); }
+        .toast.t-error { border-left-color: #ef4444; }
+        .toast.t-success { border-left-color: var(--green); }
 
-        .ats-loader p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .ats-spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid rgba(255, 255, 255, 0.05);
-            border-top: 4px solid #6366f1;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════ */
+        @media (max-width: 768px) {
+            :root { --sidebar-w: 0px; }
+            .sidebar { display: none; }
+            .api-pill input { width: 140px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo-container">
-            <div class="logo-icon">
-                <i class="fa-solid fa-comments-dollar"></i>
-            </div>
-            <div class="logo-text">ResumeForge AI</div>
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+    <div class="logo-wrap">
+        <div class="logo-icon"><i class="fa-solid fa-brain"></i></div>
+        <span class="logo-name">ResumeMind AI</span>
+    </div>
+
+    <div class="header-right">
+        <div class="api-pill">
+            <i class="fa-solid fa-key"></i>
+            <input type="password" id="gemini-key" placeholder="Gemini API Key (optional)">
         </div>
-        <div class="api-key-container">
-            <i class="fa-solid fa-key" title="Optional Gemini API Key"></i>
-            <input type="password" id="gemini-key" class="api-key-input" placeholder="Enter Gemini API Key (Optional)">
+        <button class="theme-toggle" id="theme-btn" title="Toggle dark/light mode" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+    </div>
+</header>
+
+<!-- ════════════════ APP LAYOUT ════════════════ -->
+<div class="app-layout">
+
+    <!-- ════ SIDEBAR ════ -->
+    <aside class="sidebar">
+
+        <!-- Upload Zone -->
+        <div class="upload-section">
+            <div class="sidebar-label" style="padding-top:1rem; padding-left:0; padding-bottom:0.5rem;">📄 Upload Resume</div>
+            <div class="upload-zone" id="drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up upl-icon"></i>
+                <p class="upl-text">Drag &amp; Drop / Click</p>
+                <p class="upl-sub">PDF or DOCX · Max 10MB</p>
+                <input type="file" id="file-input" accept=".pdf,.docx">
+            </div>
+            <div class="file-status-box" id="file-status" style="display:flex; display:none;">
+                <i class="fa-solid fa-file-lines fs-icon"></i>
+                <div style="min-width:0;">
+                    <div class="fs-name" id="status-filename">resume.pdf</div>
+                    <div style="font-size:0.68rem; color:var(--text-muted);" id="status-filesize">0 KB</div>
+                </div>
+                <span class="fs-badge" id="status-badge">Parsed</span>
+            </div>
         </div>
-    </header>
 
-    <main>
-        <!-- Sidebar Panel -->
-        <section class="sidebar">
-            <!-- Upload Card -->
-            <div class="glass-card">
-                <h2 class="sidebar-title">
-                    <i class="fa-solid fa-file-arrow-up"></i> Document Upload
-                </h2>
-                <div class="upload-zone" id="drop-zone">
-                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
-                    <p class="upload-text">Drag & Drop Resume</p>
-                    <p class="upload-subtext">Supports PDF, DOCX (Max 10MB)</p>
-                    <input type="file" id="file-input" accept=".pdf, .docx">
-                </div>
-                
-                <!-- File Upload State -->
-                <div class="file-status-box" id="file-status">
-                    <div class="file-info">
-                        <i class="fa-solid fa-file-lines file-icon" id="status-icon"></i>
-                        <div class="file-details">
-                            <div class="file-name" id="status-filename">resume.pdf</div>
-                            <div class="file-size" id="status-filesize">0 KB</div>
+        <div class="sidebar-divider"></div>
+
+        <!-- Nav items -->
+        <div class="sidebar-label">🔍 Analysis Tools</div>
+        <div class="nav-item ni-score active" id="nav-chat" onclick="switchMain('chat')">
+            <div class="nav-icon"><i class="fa-solid fa-comments"></i></div>
+            AI Chat Assistant
+        </div>
+        <div class="nav-item ni-score" id="nav-score" onclick="switchMain('score')">
+            <div class="nav-icon"><i class="fa-solid fa-chart-bar"></i></div>
+            🤖 AI Score
+        </div>
+        <div class="nav-item ni-suggest" id="nav-suggest" onclick="switchMain('suggest')">
+            <div class="nav-icon"><i class="fa-solid fa-lightbulb"></i></div>
+            💡 Suggestions
+        </div>
+        <div class="nav-item ni-ats" id="nav-ats" onclick="switchMain('ats')">
+            <div class="nav-icon"><i class="fa-solid fa-gauge-high"></i></div>
+            📊 ATS Analysis
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Resume Section quick links -->
+        <div class="sidebar-label">📑 Resume Sections</div>
+
+        <div class="section-link sl-exp disabled" id="sl-exp"
+             onclick="quickAsk('What is the professional experience? List all roles, companies and durations.')">
+            <div class="sl-icon"><i class="fa-solid fa-briefcase"></i></div>
+            👨‍💻 Experience
+        </div>
+        <div class="section-link sl-edu disabled" id="sl-edu"
+             onclick="quickAsk('What is the educational background? List degrees, institutions and years.')">
+            <div class="sl-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            🎓 Education
+        </div>
+        <div class="section-link sl-proj disabled" id="sl-proj"
+             onclick="quickAsk('Describe all projects in the resume including tech stack and impact.')">
+            <div class="sl-icon"><i class="fa-solid fa-rocket"></i></div>
+            🚀 Projects
+        </div>
+        <div class="section-link sl-ach disabled" id="sl-ach"
+             onclick="quickAsk('List all achievements, awards and recognitions mentioned in the resume.')">
+            <div class="sl-icon"><i class="fa-solid fa-trophy"></i></div>
+            🏆 Achievements
+        </div>
+        <div class="section-link sl-ski disabled" id="sl-ski"
+             onclick="quickAsk('What are all the technical and soft skills listed in the resume?')">
+            <div class="sl-icon"><i class="fa-solid fa-brain"></i></div>
+            💻 Skills
+        </div>
+        <div class="section-link sl-cert disabled" id="sl-cert"
+             onclick="quickAsk('List all certifications and certificates mentioned in the resume.')">
+            <div class="sl-icon"><i class="fa-solid fa-certificate"></i></div>
+            📜 Certificates
+        </div>
+        <div class="section-link sl-lang disabled" id="sl-lang"
+             onclick="quickAsk('What languages does the candidate know according to the resume?')">
+            <div class="sl-icon"><i class="fa-solid fa-globe"></i></div>
+            🌐 Languages
+        </div>
+        <div class="section-link sl-cont disabled" id="sl-cont"
+             onclick="quickAsk('What is the contact information: email, phone, LinkedIn, GitHub?')">
+            <div class="sl-icon"><i class="fa-solid fa-address-card"></i></div>
+            📞 Contact
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Download report -->
+        <button class="download-btn" id="download-btn" onclick="downloadReport()">
+            <i class="fa-solid fa-download"></i> Download Report
+        </button>
+
+    </aside>
+
+    <!-- ════ MAIN PANE ════ -->
+    <div class="main-pane">
+
+        <!-- Tabs Bar -->
+        <div class="tabs-bar">
+            <button class="tab-btn active" id="tab-chat-btn" onclick="switchMain('chat')">
+                <i class="fa-solid fa-comments"></i> AI Chat
+            </button>
+            <button class="tab-btn" id="tab-score-btn" onclick="switchMain('score')">
+                <i class="fa-solid fa-chart-bar"></i> AI Score
+            </button>
+            <button class="tab-btn" id="tab-suggest-btn" onclick="switchMain('suggest')">
+                <i class="fa-solid fa-lightbulb"></i> Suggestions
+            </button>
+            <button class="tab-btn" id="tab-ats-btn" onclick="switchMain('ats')">
+                <i class="fa-solid fa-gauge-high"></i> ATS Analysis
+            </button>
+        </div>
+
+        <!-- ── CHAT TAB ── -->
+        <div class="tab-panel active" id="panel-chat">
+            <div class="chat-panel">
+                <!-- Header row -->
+                <div class="chat-panel-header">
+                    <div class="chat-panel-title">
+                        <div class="ai-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="title-text">
+                            <h2>AI Chat Assistant</h2>
+                            <p><span class="status-dot" id="status-dot"></span><span id="status-text">Upload a resume to begin</span></p>
                         </div>
                     </div>
-                    <div class="parse-badge" id="status-badge">Ready to Chat</div>
+                </div>
+
+                <!-- Messages -->
+                <div class="messages-area" id="messages-area">
+                    <!-- Welcome placeholder -->
+                    <div class="welcome-placeholder" id="welcome-placeholder">
+                        <div class="wp-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h3>Hello, Navya! 👋</h3>
+                        <p>Upload your resume on the left to unlock AI-powered insights. I can analyze your experience, skills, projects, and much more!</p>
+                        <div class="chip-row">
+                            <span class="chip" onclick="quickAsk('Summarize this resume in 3 bullet points.')">📝 Quick Summary</span>
+                            <span class="chip" onclick="quickAsk('What are the top skills in this resume?')">💡 Top Skills</span>
+                            <span class="chip" onclick="quickAsk('What roles is this candidate best suited for?')">🎯 Best-fit Roles</span>
+                            <span class="chip" onclick="quickAsk('What are the weaknesses in this resume?')">⚠️ Weaknesses</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input -->
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Ask anything about the resume..." disabled>
+                        <button class="send-btn" id="send-btn" disabled onclick="sendMessage()">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Quick Suggestions Card -->
-            <div class="glass-card quick-questions-card">
-                <h2 class="sidebar-title">
-                    <i class="fa-solid fa-layer-group"></i> Resume Sections
-                </h2>
-                <div class="section-cards-grid" id="questions-list">
-
-                    <!-- Experience -->
-                    <div class="section-card sc-experience disabled" onclick="askQuickQuestion('What is the candidate\'s professional experience? List all roles, companies and durations.')">
-                        <div class="section-icon-wrap">
-                            <i class="fa-solid fa-briefcase"></i>
-                        </div>
-                        <div class="section-card-text">
-                            <span class="section-card-title">💼 Professional Experience</span>
-                            <span class="section-card-sub">Roles, companies & durations</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right section-card-arrow"></i>
-                    </div>
-
-                    <!-- Skills -->
-                    <div class="section-card sc-skills disabled" onclick="askQuickQuestion('What are the core technical and soft skills listed in the resume?')">
-                        <div class="section-icon-wrap">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                        <div class="section-card-text">
-                            <span class="section-card-title">🧠 Skills</span>
-                            <span class="section-card-sub">Technical & soft skills</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right section-card-arrow"></i>
-                    </div>
-
-                    <!-- Education -->
-                    <div class="section-card sc-education disabled" onclick="askQuickQuestion('What is the educational background? List all degrees, institutions and years.')">
-                        <div class="section-icon-wrap">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </div>
-                        <div class="section-card-text">
-                            <span class="section-card-title">🎓 Education</span>
-                            <span class="section-card-sub">Degrees, colleges & years</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right section-card-arrow"></i>
-                    </div>
-
-                    <!-- Achievements -->
-                    <div class="section-card sc-achievements disabled" onclick="askQuickQuestion('List all key achievements, awards and recognitions mentioned in the resume.')">
-                        <div class="section-icon-wrap">
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                        <div class="section-card-text">
-                            <span class="section-card-title">🏆 Achievements</span>
-                            <span class="section-card-sub">Awards & recognitions</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right section-card-arrow"></i>
-                    </div>
-
-                    <!-- Projects -->
-                    <div class="section-card sc-projects disabled" onclick="askQuickQuestion('Describe all projects mentioned in the resume including tech stack and impact.')">
-                        <div class="section-icon-wrap">
-                            <i class="fa-solid fa-rocket"></i>
-                        </div>
-                        <div class="section-card-text">
-                            <span class="section-card-title">🚀 Projects</span>
-                            <span class="section-card-sub">Tech stack & project impact</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right section-card-arrow"></i>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Right Pane: Tabs Container -->
-        <div class="right-pane-container">
-            <!-- Tabs Navigation -->
-            <div class="tabs-nav">
-                <button class="tab-btn active" id="tab-chat" onclick="switchTab('chat')">
-                    <i class="fa-solid fa-comments"></i> Resume Chat
-                </button>
-                <button class="tab-btn" id="tab-ats" onclick="switchTab('ats')">
-                    <i class="fa-solid fa-gauge-high"></i> ATS Resume Score
-                </button>
-            </div>
-
-            <!-- Tab 1 Content: Chat Panel -->
-            <section class="glass-card chat-container tab-content active" id="chat-content-pane">
-                <div class="chat-header">
-                    <div class="chat-title-info">
-                        <h2 class="chat-title" id="chat-header-title">Resume Assistant</h2>
-                        <div class="chat-subtitle" id="chat-status">Upload a CV to start analysis</div>
+        <!-- ── AI SCORE TAB ── -->
+        <div class="tab-panel" id="panel-score">
+            <div class="info-panel">
+                <div class="panel-head">
+                    <div class="ph-icon" style="background:rgba(168,85,247,0.15); color:var(--purple);">
+                        <i class="fa-solid fa-chart-bar"></i>
                     </div>
                     <div>
-                        <i class="fa-solid fa-robot" style="font-size: 1.5rem; color: #6366f1;"></i>
+                        <h2>AI Resume Score</h2>
+                        <p>Overall quality score powered by AI</p>
                     </div>
                 </div>
-
-                <!-- Messages Grid -->
-                <div class="messages-board" id="messages-board">
-                    <!-- Placeholder when empty -->
-                    <div class="intro-placeholder" id="intro-placeholder">
-                        <i class="fa-solid fa-messages-question"></i>
-                        <h3>Welcome to ResumeForge AI</h3>
-                        <p>Upload a candidate's resume (PDF or Word) on the left sidebar, then ask questions to search skills, experience, projects, and contact info instantly.</p>
+                <div class="placeholder-empty" id="score-empty">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>No Resume Uploaded</h3>
+                    <p>Upload a resume to generate your AI quality score and breakdown.</p>
+                </div>
+                <div id="score-result" style="display:none; flex-direction:column; gap:1rem; animation: fadeUp 0.5s ease;">
+                    <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:var(--radius); padding:1.5rem;">
+                        <div style="font-family:'Outfit',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text-muted); margin-bottom:0.5rem;">Resume Quality Score</div>
+                        <div style="font-family:'Outfit',sans-serif; font-size:3rem; font-weight:800; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent;" id="ai-score-num">—</div>
+                        <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.25rem;" id="ai-score-note">Upload a resume to see your score</div>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Chat Entry Area -->
-                <div class="chat-input-wrapper">
-                    <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask a question about the resume..." disabled>
-                    <button id="send-btn" class="send-btn" disabled>
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Tab 2 Content: ATS Panel -->
-            <section class="glass-card ats-container tab-content" id="ats-content-pane">
-                <div class="chat-header">
-                    <div class="chat-title-info">
-                        <h2 class="chat-title">ATS Match Scorer</h2>
-                        <div class="chat-subtitle" id="ats-status">Compare CV against job description</div>
+        <!-- ── SUGGESTIONS TAB ── -->
+        <div class="tab-panel" id="panel-suggest">
+            <div class="info-panel">
+                <div class="panel-head">
+                    <div class="ph-icon" style="background:rgba(245,158,11,0.15); color:var(--amber);">
+                        <i class="fa-solid fa-lightbulb"></i>
                     </div>
                     <div>
-                        <i class="fa-solid fa-gauge-high" style="font-size: 1.5rem; color: #a855f7;"></i>
+                        <h2>AI Suggestions</h2>
+                        <p>Actionable tips to improve your resume</p>
+                    </div>
+                </div>
+                <div class="placeholder-empty">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>No Resume Uploaded</h3>
+                    <p>Upload a resume and ask the AI chat for improvement suggestions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── ATS TAB ── -->
+        <div class="tab-panel" id="panel-ats">
+            <div class="ats-panel">
+
+                <div class="ats-panel-header">
+                    <div class="ath-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div>
+                        <h2>ATS Match Scorer</h2>
+                        <p id="ats-status-text">Compare your resume against any job description</p>
                     </div>
                 </div>
 
-                <!-- Input section -->
-                <div class="ats-input-section" id="ats-input-section" style="display: none;">
-                    <textarea id="jd-input" class="ats-textarea" placeholder="Paste the target job description (JD) here to evaluate the ATS compatibility of the candidate's resume..."></textarea>
-                    <button id="ats-calc-btn" class="ats-btn" onclick="calculateATSScore()">
-                        <i class="fa-solid fa-calculator"></i> Analyze Match
+                <!-- Empty state (no resume) -->
+                <div class="ats-empty" id="ats-empty-state">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <h3>Resume Required</h3>
+                    <p>Please upload a resume first to enable ATS matching.</p>
+                </div>
+
+                <!-- JD Input form -->
+                <div id="ats-input-section" style="display:none; flex-direction:column; gap:1rem; animation: fadeUp 0.4s ease;">
+                    <textarea class="ats-textarea" id="jd-input" placeholder="Paste the job description here to see how well the resume matches it..."></textarea>
+                    <button class="ats-analyze-btn" id="ats-calc-btn" onclick="calculateATSScore()">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Analyze ATS Match
                     </button>
                 </div>
 
                 <!-- Loader -->
-                <div class="ats-loader" id="ats-loader" style="display: none;">
+                <div class="ats-loader" id="ats-loader">
                     <div class="ats-spinner"></div>
-                    <p>Analyzing alignment & parsing CV metadata...</p>
+                    <p>Analyzing resume vs job description...</p>
                 </div>
 
-                <!-- Dashboard (Results) -->
-                <div class="ats-dashboard" id="ats-dashboard" style="display: none;">
-                    <!-- Left circular gauge -->
-                    <div class="ats-score-card">
-                        <div class="circle-gauge">
-                            <svg>
-                                <defs>
-                                    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#6366f1" />
-                                        <stop offset="50%" stop-color="#a855f7" />
-                                        <stop offset="100%" stop-color="#ec4899" />
-                                    </linearGradient>
-                                </defs>
-                                <circle class="bg-circle" cx="75" cy="75" r="68"></circle>
-                                <circle class="progress-circle" id="ats-progress-circle" cx="75" cy="75" r="68"></circle>
-                            </svg>
-                            <div class="score-percentage" id="ats-score-value">0%</div>
+                <!-- Results dashboard -->
+                <div class="ats-dashboard" id="ats-dashboard">
+                    <div class="ats-top-row">
+                        <!-- Gauge -->
+                        <div class="score-card">
+                            <div class="circle-gauge">
+                                <svg>
+                                    <defs>
+                                        <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%"   stop-color="#6366f1"/>
+                                            <stop offset="50%"  stop-color="#a855f7"/>
+                                            <stop offset="100%" stop-color="#ec4899"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="bg-c"   cx="65" cy="65" r="58"></circle>
+                                    <circle class="prog-c" id="ats-circle" cx="65" cy="65" r="58"></circle>
+                                </svg>
+                                <div class="score-num" id="ats-score-val">0%</div>
+                            </div>
+                            <div class="match-badge" id="ats-badge">—</div>
+                            <div style="font-size:0.72rem; color:var(--text-muted);" id="ats-mode-lbl">—</div>
+                            <button class="rescan-btn" onclick="resetATS()">
+                                <i class="fa-solid fa-redo"></i> New Scan
+                            </button>
                         </div>
-                        <div class="match-badge" id="ats-match-badge">Moderate Match</div>
-                        <div class="mode-label" id="ats-mode-label">Analysis Mode</div>
-                        <button class="ats-btn" style="margin-top: 1.5rem; font-size: 0.8rem; padding: 0.5rem 1rem;" onclick="resetATS()">
-                            <i class="fa-solid fa-redo"></i> Scan Another JD
-                        </button>
+
+                        <!-- Summary -->
+                        <div class="ats-summary-card">
+                            <h3><i class="fa-solid fa-clipboard-check" style="color:var(--primary);"></i> Executive Summary</h3>
+                            <p id="ats-feedback">—</p>
+                        </div>
                     </div>
 
-                    <!-- Details grid -->
-                    <div class="ats-details-grid">
-                        <div class="ats-detail-card" style="grid-column: 1 / -1;">
-                            <h3><i class="fa-solid fa-clipboard-check" style="color: #6366f1;"></i> Executive Match Summary</h3>
-                            <p class="feedback-text" id="ats-feedback"></p>
+                    <!-- Keyword + Audit grid -->
+                    <div class="ats-detail-grid">
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-circle-check" style="color:var(--green);"></i> Matched Keywords</h3>
+                            <div class="pill-wrap" id="ats-matched"></div>
                         </div>
-                        
-                        <div class="ats-detail-card">
-                            <h3><i class="fa-solid fa-circle-check" style="color: var(--success-color);"></i> Matched Keywords</h3>
-                            <div class="pill-container" id="ats-matched-keywords">
-                                <!-- pills dynamically filled -->
-                            </div>
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444;"></i> Missing Keywords</h3>
+                            <div class="pill-wrap" id="ats-missing"></div>
                         </div>
-
-                        <div class="ats-detail-card">
-                            <h3><i class="fa-solid fa-triangle-exclamation" style="color: var(--error-color);"></i> Missing Keywords</h3>
-                            <div class="pill-container" id="ats-missing-keywords">
-                                <!-- pills dynamically filled -->
-                            </div>
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-list-check" style="color:var(--purple);"></i> Sections Audit</h3>
+                            <div class="audit-list" id="ats-audit"></div>
                         </div>
-
-                        <div class="ats-detail-card">
-                            <h3><i class="fa-solid fa-list-check" style="color: #a855f7;"></i> Resume Sections Audit</h3>
-                            <div class="sections-audit-list" id="ats-sections-audit">
-                                <!-- audit items dynamically filled -->
-                            </div>
-                        </div>
-
-                        <div class="ats-detail-card">
-                            <h3><i class="fa-solid fa-lightbulb" style="color: #f59e0b;"></i> ATS Tailoring Tips</h3>
-                            <ul class="tips-list" id="ats-tips">
-                                <!-- tips dynamically filled -->
-                            </ul>
+                        <div class="detail-card">
+                            <h3><i class="fa-solid fa-lightbulb" style="color:var(--amber);"></i> Tailoring Tips</h3>
+                            <ul class="tips-list" id="ats-tips"></ul>
                         </div>
                     </div>
                 </div>
 
-                <!-- Placeholder when no resume uploaded -->
-                <div class="ats-placeholder" id="ats-placeholder">
-                    <i class="fa-solid fa-file-invoice"></i>
-                    <h3>Resume Required</h3>
-                    <p>Please upload a resume in the left sidebar to enable ATS Match Scoring.</p>
-                </div>
-            </section>
+            </div>
         </div>
-    </main>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast-notification">
-        <i class="fa-solid fa-circle-info" id="toast-icon"></i>
-        <span id="toast-message">Notification message</span>
-    </div>
+    </div><!-- /main-pane -->
+</div><!-- /app-layout -->
 
-    <!-- JS Logic -->
-    <script>
-        const dropZone = document.getElementById('drop-zone');
-        const fileInput = document.getElementById('file-input');
-        const fileStatus = document.getElementById('file-status');
-        const statusFilename = document.getElementById('status-filename');
-        const statusFilesize = document.getElementById('status-filesize');
-        const statusBadge = document.getElementById('status-badge');
-        const chatInput = document.getElementById('chat-input');
-        const sendBtn = document.getElementById('send-btn');
-        const messagesBoard = document.getElementById('messages-board');
-        const introPlaceholder = document.getElementById('intro-placeholder');
-        const chatStatus = document.getElementById('chat-status');
-        const chatHeaderTitle = document.getElementById('chat-header-title');
-        const geminiKeyInput = document.getElementById('gemini-key');
-        const questionBtns = document.querySelectorAll('.section-card');
+<!-- Toast -->
+<div class="toast" id="toast">
+    <i id="toast-icon"></i>
+    <span id="toast-msg">Message</span>
+</div>
 
-        // Tab Elements
-        const tabChat = document.getElementById('tab-chat');
-        const tabAts = document.getElementById('tab-ats');
-        const chatContentPane = document.getElementById('chat-content-pane');
-        const atsContentPane = document.getElementById('ats-content-pane');
+<!-- ════════════════ JAVASCRIPT ════════════════ -->
+<script>
+    /* ── DOM references ── */
+    const dropZone      = document.getElementById('drop-zone');
+    const fileInput     = document.getElementById('file-input');
+    const fileStatus    = document.getElementById('file-status');
+    const statusFilename= document.getElementById('status-filename');
+    const statusFilesize= document.getElementById('status-filesize');
+    const statusBadge   = document.getElementById('status-badge');
+    const chatInput     = document.getElementById('chat-input');
+    const sendBtn       = document.getElementById('send-btn');
+    const messagesArea  = document.getElementById('messages-area');
+    const welcomePlaceholder = document.getElementById('welcome-placeholder');
+    const statusDot     = document.getElementById('status-dot');
+    const statusText    = document.getElementById('status-text');
+    const geminiKey     = document.getElementById('gemini-key');
+    const downloadBtn   = document.getElementById('download-btn');
 
-        // ATS Elements
-        const jdInput = document.getElementById('jd-input');
-        const atsCalcBtn = document.getElementById('ats-calc-btn');
-        const atsLoader = document.getElementById('ats-loader');
-        const atsDashboard = document.getElementById('ats-dashboard');
-        const atsPlaceholder = document.getElementById('ats-placeholder');
-        const atsInputSection = document.getElementById('ats-input-section');
-        const atsScoreValue = document.getElementById('ats-score-value');
-        const atsMatchBadge = document.getElementById('ats-match-badge');
-        const atsModeLabel = document.getElementById('ats-mode-label');
-        const atsFeedback = document.getElementById('ats-feedback');
-        const atsMatchedKeywords = document.getElementById('ats-matched-keywords');
-        const atsMissingKeywords = document.getElementById('ats-missing-keywords');
-        const atsSectionsAudit = document.getElementById('ats-sections-audit');
-        const atsTips = document.getElementById('ats-tips');
-        const atsStatus = document.getElementById('ats-status');
+    /* ATS */
+    const jdInput       = document.getElementById('jd-input');
+    const atsCalcBtn    = document.getElementById('ats-calc-btn');
+    const atsLoader     = document.getElementById('ats-loader');
+    const atsDashboard  = document.getElementById('ats-dashboard');
+    const atsEmptyState = document.getElementById('ats-empty-state');
+    const atsInputSection = document.getElementById('ats-input-section');
+    const atsCircle     = document.getElementById('ats-circle');
+    const atsScoreVal   = document.getElementById('ats-score-val');
+    const atsBadge      = document.getElementById('ats-badge');
+    const atsModeLbl    = document.getElementById('ats-mode-lbl');
+    const atsFeedback   = document.getElementById('ats-feedback');
+    const atsMatched    = document.getElementById('ats-matched');
+    const atsMissing    = document.getElementById('ats-missing');
+    const atsAudit      = document.getElementById('ats-audit');
+    const atsTips       = document.getElementById('ats-tips');
 
-        let isResumeUploaded = false;
+    const sectionLinks  = document.querySelectorAll('.section-link');
 
-        // Custom Notification Toast
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast-notification');
-            const toastMessage = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-            
-            toast.className = 'toast';
-            if (type === 'success') {
-                toast.classList.add('toast-success');
-                toastIcon.className = 'fa-solid fa-circle-check';
-                toastIcon.style.color = 'var(--success-color)';
-            } else {
-                toast.classList.add('toast-error');
-                toastIcon.className = 'fa-solid fa-circle-exclamation';
-                toastIcon.style.color = 'var(--error-color)';
-            }
-            
-            toastMessage.textContent = message;
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3500);
+    let isResumeLoaded  = false;
+    let resumeText      = '';
+    let reportData      = {};
+
+    /* ── Theme toggle ── */
+    function toggleTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        if (html.dataset.theme === 'dark') {
+            html.dataset.theme = 'light';
+            icon.className = 'fa-solid fa-sun';
+        } else {
+            html.dataset.theme = 'dark';
+            icon.className = 'fa-solid fa-moon';
         }
+    }
 
-        // Drag & Drop event handlers
-        dropZone.addEventListener('click', () => fileInput.click());
+    /* ── Tab / Nav switching ── */
+    function switchMain(tab) {
+        const tabs   = ['chat','score','suggest','ats'];
+        const panels = { chat:'panel-chat', score:'panel-score', suggest:'panel-suggest', ats:'panel-ats' };
+        const navIds = { chat:'nav-chat', score:'nav-score', suggest:'nav-suggest', ats:'nav-ats' };
+        const btnIds = { chat:'tab-chat-btn', score:'tab-score-btn', suggest:'tab-suggest-btn', ats:'tab-ats-btn' };
 
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('dragover');
-        });
-
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('dragover');
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('dragover');
-            if (e.dataTransfer.files.length > 0) {
-                handleFileUpload(e.dataTransfer.files[0]);
+        tabs.forEach(t => {
+            const panel = document.getElementById(panels[t]);
+            const navEl = document.getElementById(navIds[t]);
+            const btnEl = document.getElementById(btnIds[t]);
+            if (t === tab) {
+                if (panel) { panel.classList.add('active'); panel.style.display = ''; }
+                if (navEl) navEl.classList.add('active');
+                if (btnEl) btnEl.classList.add('active');
+            } else {
+                if (panel) { panel.classList.remove('active'); }
+                if (navEl) navEl.classList.remove('active');
+                if (btnEl) btnEl.classList.remove('active');
             }
         });
+    }
 
-        fileInput.addEventListener('change', (e) => {
-            if (e.target.files.length > 0) {
-                handleFileUpload(e.target.files[0]);
-            }
-        });
+    /* ── Toast ── */
+    function showToast(msg, type = 'success') {
+        const toast = document.getElementById('toast');
+        const icon  = document.getElementById('toast-icon');
+        const msgEl = document.getElementById('toast-msg');
+        toast.className = 'toast';
+        if (type === 'success') {
+            toast.classList.add('t-success');
+            icon.className = 'fa-solid fa-circle-check';
+            icon.style.color = 'var(--green)';
+        } else {
+            toast.classList.add('t-error');
+            icon.className = 'fa-solid fa-circle-exclamation';
+            icon.style.color = '#ef4444';
+        }
+        msgEl.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
 
-        // Send File to Backend API
-        function handleFileUpload(file) {
-            const allowedTypes = ['.pdf', '.docx'];
-            const ext = '.' + file.name.split('.').pop().toLowerCase();
-            
-            if (!allowedTypes.includes(ext)) {
-                showToast('Unsupported file type. Please upload a PDF or DOCX file.', 'error');
-                return;
-            }
+    /* ── File helpers ── */
+    function formatBytes(b) {
+        if (!b) return '0 B';
+        const k = 1024, s = ['B','KB','MB'];
+        const i = Math.floor(Math.log(b) / Math.log(k));
+        return parseFloat((b / Math.pow(k,i)).toFixed(1)) + ' ' + s[i];
+    }
 
-            if (file.size > 10 * 1024 * 1024) { // 10MB limit
-                showToast('File size is too large. Maximum size allowed is 10MB.', 'error');
-                return;
-            }
+    /* ── Drag & Drop ── */
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', ()=> dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleUpload(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', e => {
+        if (e.target.files.length) handleUpload(e.target.files[0]);
+    });
 
-            // Update UI upload loading state
-            statusFilename.textContent = file.name;
-            statusFilesize.textContent = formatBytes(file.size);
-            fileStatus.style.display = 'block';
-            statusBadge.textContent = 'Parsing...';
-            statusBadge.style.color = '#a855f7';
-            statusBadge.style.borderColor = 'rgba(168, 85, 247, 0.2)';
-            statusBadge.style.background = 'rgba(168, 85, 247, 0.1)';
+    /* ── Upload ── */
+    function handleUpload(file) {
+        const ext = '.' + file.name.split('.').pop().toLowerCase();
+        if (!['.pdf','.docx'].includes(ext)) { showToast('Only PDF or DOCX files allowed.','error'); return; }
+        if (file.size > 10*1024*1024)        { showToast('File too large. Max 10 MB.','error'); return; }
 
-            const formData = new FormData();
-            formData.append('resume', file);
+        statusFilename.textContent = file.name;
+        statusFilesize.textContent = formatBytes(file.size);
+        fileStatus.style.display = 'flex';
+        statusBadge.textContent  = 'Parsing…';
+        statusBadge.style.cssText = 'background:rgba(168,85,247,0.12); color:var(--purple); border-color:rgba(168,85,247,0.2);';
 
-            fetch('/upload', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.json())
+        const fd = new FormData();
+        fd.append('resume', file);
+
+        fetch('/upload', { method:'POST', body:fd })
+            .then(r => r.json())
             .then(data => {
-                if (data.error) {
-                    throw new Error(data.error);
-                }
-                
-                showToast(data.message, 'success');
-                statusBadge.textContent = 'Parsed Successfully';
-                statusBadge.style.color = 'var(--success-color)';
-                statusBadge.style.borderColor = 'rgba(16, 185, 129, 0.2)';
-                statusBadge.style.background = 'rgba(16, 185, 129, 0.15)';
-                
-                // Activate chat controls
-                isResumeUploaded = true;
+                if (data.error) throw new Error(data.error);
+
+                statusBadge.textContent  = '✓ Parsed';
+                statusBadge.style.cssText= 'background:rgba(16,185,129,0.12); color:var(--green); border-color:rgba(16,185,129,0.2);';
+
+                isResumeLoaded = true;
                 chatInput.disabled = false;
-                sendBtn.disabled = false;
-                chatInput.placeholder = 'Ask a question about this resume...';
-                chatStatus.textContent = 'Active Analysis: ' + file.name;
-                chatStatus.classList.add('active');
-                chatHeaderTitle.textContent = 'Analyzing Resume';
+                sendBtn.disabled   = false;
+                chatInput.placeholder = 'Ask anything about this resume…';
 
-                // Activate ATS Mode controls
-                atsPlaceholder.style.display = 'none';
+                statusDot.classList.add('live');
+                statusText.textContent = 'Analyzing: ' + file.name;
+
+                // Activate ATS
+                atsEmptyState.style.display   = 'none';
                 atsInputSection.style.display = 'flex';
-                atsCalcBtn.disabled = false;
 
-                // Activate section cards
-                questionBtns.forEach(btn => btn.classList.remove('disabled'));
+                // Activate section links
+                sectionLinks.forEach(l => l.classList.remove('disabled'));
 
-                // Clear previous messages
-                messagesBoard.innerHTML = '';
-                addMessage('bot', `Hello! I have successfully parsed **${file.name}**. What details or insights would you like to extract from this resume?`);
+                // Activate download
+                downloadBtn.classList.add('enabled');
+
+                // Clear messages and greet
+                messagesArea.innerHTML = '';
+                addBotMsg(`🤖 Hello **Navya**! I've successfully read **${file.name}**.\n\nFeel free to ask me anything — experience, skills, projects, certifications, or any other details from this resume!`);
+
+                reportData.filename = file.name;
+                showToast(data.message || 'Resume parsed successfully!', 'success');
             })
             .catch(err => {
-                console.error(err);
-                showToast(err.message || 'Error occurred while parsing the file.', 'error');
-                statusBadge.textContent = 'Parsing Failed';
-                statusBadge.style.color = 'var(--error-color)';
-                statusBadge.style.borderColor = 'rgba(239, 68, 68, 0.2)';
-                statusBadge.style.background = 'rgba(239, 68, 68, 0.15)';
-                
-                isResumeUploaded = false;
-                chatInput.disabled = true;
-                sendBtn.disabled = true;
+                statusBadge.textContent  = '✗ Failed';
+                statusBadge.style.cssText= 'background:rgba(239,68,68,0.1); color:#ef4444; border-color:rgba(239,68,68,0.2);';
+                showToast(err.message || 'Upload failed.', 'error');
             });
-        }
+    }
 
-        // Helper to format bytes to human readable sizes
-        function formatBytes(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
+    /* ── Markdown formatter ── */
+    function mdToHtml(text) {
+        let t = text
+            .replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/\*\*\*(.*?)\*\*\*/g,'<strong><em>$1</em></strong>')
+            .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g,'<em>$1</em>')
+            .replace(/\n/g,'<br>')
+            .replace(/•\s*(.*?)(<br>|$)/g,
+                '<div style="display:flex;gap:6px;margin:2px 0;"><span style="color:var(--primary);">•</span><span>$1</span></div>');
+        return t;
+    }
 
-        // Add chat bubbles helper
-        function addMessage(sender, text) {
-            // Remove intro placeholder if present
-            if (introPlaceholder) {
-                introPlaceholder.style.display = 'none';
-            }
+    /* ── Add messages ── */
+    function addUserMsg(text) {
+        if (welcomePlaceholder) welcomePlaceholder.style.display = 'none';
+        const wrap  = document.createElement('div'); wrap.className = 'message user';
+        const av    = document.createElement('div'); av.className = 'msg-avatar'; av.innerHTML = '<i class="fa-solid fa-user"></i>';
+        const bub   = document.createElement('div'); bub.className = 'msg-bubble'; bub.innerHTML = mdToHtml(text);
+        wrap.appendChild(av); wrap.appendChild(bub);
+        messagesArea.appendChild(wrap);
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
 
-            const messageDiv = document.createElement('div');
-            messageDiv.classList.add('message', sender);
+    function addBotMsg(text) {
+        if (welcomePlaceholder) welcomePlaceholder.style.display = 'none';
+        const wrap  = document.createElement('div'); wrap.className = 'message bot';
+        const av    = document.createElement('div'); av.className = 'msg-avatar'; av.innerHTML = '<i class="fa-solid fa-robot"></i>';
+        const bub   = document.createElement('div'); bub.className = 'msg-bubble'; bub.innerHTML = mdToHtml(text);
+        wrap.appendChild(av); wrap.appendChild(bub);
+        messagesArea.appendChild(wrap);
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
 
-            const avatarDiv = document.createElement('div');
-            avatarDiv.classList.add('message-avatar');
-            if (sender === 'user') {
-                avatarDiv.innerHTML = '<i class="fa-solid fa-user"></i>';
-            } else {
-                avatarDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
-            }
+    function showTyping() {
+        if (welcomePlaceholder) welcomePlaceholder.style.display = 'none';
+        const wrap = document.createElement('div'); wrap.className = 'message bot'; wrap.id = 'typing-msg';
+        const av   = document.createElement('div'); av.className = 'msg-avatar'; av.innerHTML = '<i class="fa-solid fa-robot"></i>';
+        const bub  = document.createElement('div'); bub.className = 'msg-bubble';
+        bub.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+        wrap.appendChild(av); wrap.appendChild(bub);
+        messagesArea.appendChild(wrap);
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
 
-            const bubbleDiv = document.createElement('div');
-            bubbleDiv.classList.add('message-bubble');
-            
-            // Format text with basic markdown styling
-            bubbleDiv.innerHTML = formatTextMarkdown(text);
+    function hideTyping() {
+        const t = document.getElementById('typing-msg');
+        if (t) t.remove();
+    }
 
-            messageDiv.appendChild(avatarDiv);
-            messageDiv.appendChild(bubbleDiv);
-            messagesBoard.appendChild(messageDiv);
-            messagesBoard.scrollTop = messagesBoard.scrollHeight;
-        }
+    /* ── Send message ── */
+    function sendMessage() {
+        const q = chatInput.value.trim();
+        if (!q || !isResumeLoaded) return;
+        addUserMsg(q);
+        chatInput.value = '';
+        showTyping();
 
-        // Simple Markdown formatter helper
-        function formatTextMarkdown(text) {
-            // escape HTML tags
-            let clean = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            // Bold (**bold**)
-            clean = clean.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            // Bold italic (***italic***)
-            clean = clean.replace(/\*\*\*(.*?)\*\*\*/g, '<strong><em>$1</em></strong>');
-            // Italic (*italic*)
-            clean = clean.replace(/\*(.*?)\*/g, '<em>$1</em>');
-            // Linebreaks (\n) to <br>
-            clean = clean.replace(/\n/g, '<br>');
-            // List elements (• or -) to styled block elements
-            clean = clean.replace(/•\s*(.*?)(<br>|$)/g, '<div style="margin-left: 10px; margin-bottom: 4px; display: flex; gap: 5px;"><span style="color:#6366f1;">•</span> <span>$1</span></div>');
-            return clean;
-        }
-
-        // Add typing indicator
-        function showTypingIndicator() {
-            const indicatorDiv = document.createElement('div');
-            indicatorDiv.classList.add('message', 'bot', 'typing-indicator-wrapper');
-            indicatorDiv.id = 'typing-indicator';
-
-            const avatarDiv = document.createElement('div');
-            avatarDiv.classList.add('message-avatar');
-            avatarDiv.innerHTML = '<i class="fa-solid fa-robot"></i>';
-
-            const bubbleDiv = document.createElement('div');
-            bubbleDiv.classList.add('message-bubble');
-            bubbleDiv.innerHTML = `
-                <div class="typing-indicator">
-                    <div class="typing-dot"></div>
-                    <div class="typing-dot"></div>
-                    <div class="typing-dot"></div>
-                </div>
-            `;
-
-            indicatorDiv.appendChild(avatarDiv);
-            indicatorDiv.appendChild(bubbleDiv);
-            messagesBoard.appendChild(indicatorDiv);
-            messagesBoard.scrollTop = messagesBoard.scrollHeight;
-        }
-
-        function removeTypingIndicator() {
-            const indicator = document.getElementById('typing-indicator');
-            if (indicator) {
-                indicator.remove();
-            }
-        }
-
-        // Chat Submission Logic
-        function sendMessage() {
-            const question = chatInput.value.trim();
-            if (!question || !isResumeUploaded) return;
-
-            addMessage('user', question);
-            chatInput.value = '';
-            
-            showTypingIndicator();
-            
-            const payload = {
-                question: question,
-                api_key: geminiKeyInput.value.trim()
-            };
-
-            fetch('/chat', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                removeTypingIndicator();
-                if (data.error) {
-                    throw new Error(data.error);
-                }
-                addMessage('bot', data.answer);
-            })
-            .catch(err => {
-                removeTypingIndicator();
-                console.error(err);
-                addMessage('bot', `I'm sorry, I encountered an error: **${err.message || 'Network response failed'}**.`);
-            });
-        }
-
-        // Quick Suggestions trigger
-        function askQuickQuestion(questionText) {
-            if (!isResumeUploaded) return;
-            chatInput.value = questionText;
-            sendMessage();
-        }
-
-        // Event listeners for submit buttons
-        sendBtn.addEventListener('click', sendMessage);
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                sendMessage();
-            }
+        fetch('/chat', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ question:q, api_key: geminiKey.value.trim() })
+        })
+        .then(r=>r.json())
+        .then(d => {
+            hideTyping();
+            if (d.error) throw new Error(d.error);
+            addBotMsg(d.answer);
+        })
+        .catch(err => {
+            hideTyping();
+            addBotMsg(`Sorry, I encountered an error: **${err.message || 'Network error'}**.`);
         });
+    }
 
-        // Tabs switcher
-        function switchTab(tab) {
-            if (tab === 'chat') {
-                tabChat.classList.add('active');
-                tabAts.classList.remove('active');
-                chatContentPane.classList.add('active');
-                atsContentPane.classList.remove('active');
-            } else {
-                tabChat.classList.remove('active');
-                tabAts.classList.add('active');
-                chatContentPane.classList.remove('active');
-                atsContentPane.classList.add('active');
-            }
-        }
+    /* ── Quick ask (section links & chips) ── */
+    function quickAsk(text) {
+        if (!isResumeLoaded) { showToast('Please upload a resume first.','error'); return; }
+        switchMain('chat');
+        chatInput.value = text;
+        sendMessage();
+    }
 
-        // ATS calculations trigger
-        function calculateATSScore() {
-            const jd = jdInput.value.trim();
-            if (!jd) {
-                showToast('Please enter a Job Description to compare.', 'error');
-                return;
-            }
+    /* ── Event listeners ── */
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
 
-            atsInputSection.style.display = 'none';
-            atsLoader.style.display = 'flex';
-            atsDashboard.style.display = 'none';
+    /* ── ATS Score ── */
+    function calculateATSScore() {
+        const jd = jdInput.value.trim();
+        if (!jd) { showToast('Please paste a job description first.','error'); return; }
 
-            const payload = {
-                jd: jd,
-                api_key: geminiKeyInput.value.trim()
-            };
+        atsInputSection.style.display = 'none';
+        atsLoader.style.display = 'flex';
+        atsDashboard.style.display = 'none';
 
-            fetch('/score', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            })
-            .then(res => res.json())
-            .then(data => {
-                atsLoader.style.display = 'none';
-                if (data.error) {
-                    throw new Error(data.error);
-                }
+        fetch('/score', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ jd, api_key: geminiKey.value.trim() })
+        })
+        .then(r=>r.json())
+        .then(d => {
+            atsLoader.style.display = 'none';
+            if (d.error) throw new Error(d.error);
 
-                atsDashboard.style.display = 'grid';
-                
-                // Animate progress circle SVG
-                const score = data.score;
-                const progressCircle = document.getElementById('ats-progress-circle');
-                progressCircle.style.strokeDashoffset = 427; // Reset offset
-                
-                setTimeout(() => {
-                    const offset = 427 - (427 * score / 100);
-                    progressCircle.style.strokeDashoffset = offset;
-                }, 100);
+            atsDashboard.style.display = 'flex';
 
-                // Animate score counter
-                let count = 0;
-                atsScoreValue.textContent = '0%';
-                const interval = setInterval(() => {
-                    if (count >= score) {
-                        clearInterval(interval);
-                        atsScoreValue.textContent = score + '%';
-                    } else {
-                        count++;
-                        atsScoreValue.textContent = count + '%';
-                    }
-                }, 15);
+            // Animate circle (circumference = 2π × 58 ≈ 365)
+            const circ = 365;
+            atsCircle.style.strokeDashoffset = circ;
+            setTimeout(() => {
+                atsCircle.style.strokeDashoffset = circ - (circ * d.score / 100);
+            }, 100);
 
-                // Set Badge styles
-                atsMatchBadge.className = 'match-badge';
-                if (score >= 80) {
-                    atsMatchBadge.classList.add('match-excellent');
-                    atsMatchBadge.textContent = 'Excellent Match';
-                } else if (score >= 70) {
-                    atsMatchBadge.classList.add('match-good');
-                    atsMatchBadge.textContent = 'Good Match';
-                } else if (score >= 50) {
-                    atsMatchBadge.classList.add('match-moderate');
-                    atsMatchBadge.textContent = 'Moderate Match';
-                } else {
-                    atsMatchBadge.classList.add('match-low');
-                    atsMatchBadge.textContent = 'Low Match';
-                }
+            // Count up score
+            let c = 0;
+            atsScoreVal.textContent = '0%';
+            const iv = setInterval(() => {
+                c++;
+                atsScoreVal.textContent = c + '%';
+                if (c >= d.score) clearInterval(iv);
+            }, 15);
 
-                atsModeLabel.textContent = data.analysis_mode || 'Analysis Mode';
-                atsFeedback.innerHTML = data.feedback.replace(/\n/g, '<br>');
+            // Badge
+            atsBadge.className = 'match-badge';
+            if (d.score >= 80)     { atsBadge.classList.add('match-excellent'); atsBadge.textContent = '🌟 Excellent Match'; }
+            else if (d.score >= 70){ atsBadge.classList.add('match-good');      atsBadge.textContent = '👍 Good Match'; }
+            else if (d.score >= 50){ atsBadge.classList.add('match-moderate');  atsBadge.textContent = '⚠️ Moderate Match'; }
+            else                   { atsBadge.classList.add('match-low');       atsBadge.textContent = '❌ Low Match'; }
 
-                // Keywords matched pills
-                atsMatchedKeywords.innerHTML = '';
-                if (data.matched_keywords && data.matched_keywords.length > 0) {
-                    data.matched_keywords.forEach(kw => {
-                        atsMatchedKeywords.innerHTML += `<span class="keyword-pill matched"><i class="fa-solid fa-circle-check"></i> ${kw}</span>`;
-                    });
-                } else {
-                    atsMatchedKeywords.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No matching keywords found.</span>';
-                }
+            atsModeLbl.textContent = d.analysis_mode || 'AI Analysis';
+            atsFeedback.innerHTML  = (d.feedback || '').replace(/\n/g,'<br>');
 
-                // Keywords missing pills
-                atsMissingKeywords.innerHTML = '';
-                if (data.missing_keywords && data.missing_keywords.length > 0) {
-                    data.missing_keywords.forEach(kw => {
-                        atsMissingKeywords.innerHTML += `<span class="keyword-pill missing"><i class="fa-solid fa-circle-exclamation"></i> ${kw}</span>`;
-                    });
-                } else {
-                    atsMissingKeywords.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No missing keywords detected.</span>';
-                }
-
-                // Section audits
-                atsSectionsAudit.innerHTML = '';
-                const standardSections = ["Experience", "Education", "Skills", "Projects", "Contact Info"];
-                standardSections.forEach(sec => {
-                    const isFound = data.sections_found.includes(sec);
-                    const icon = isFound ? 'fa-circle-check' : 'fa-circle-xmark';
-                    const statusClass = isFound ? 'found' : 'missing';
-                    atsSectionsAudit.innerHTML += `
-                        <div class="audit-item ${statusClass}">
-                            <span>${sec} Section</span>
-                            <i class="fa-solid ${icon}"></i>
-                        </div>
-                    `;
-                });
-
-                // Tailoring tips list
-                atsTips.innerHTML = '';
-                if (data.tailoring_tips && data.tailoring_tips.length > 0) {
-                    data.tailoring_tips.forEach(tip => {
-                        atsTips.innerHTML += `<li>${tip}</li>`;
-                    });
-                } else {
-                    atsTips.innerHTML = '<span style="font-size:0.85rem; color:var(--text-muted); padding: 0.5rem 0;">No changes recommended.</span>';
-                }
-
-                atsStatus.textContent = 'ATS compatibility match score: ' + score + '%';
-            })
-            .catch(err => {
-                console.error(err);
-                atsLoader.style.display = 'none';
-                atsInputSection.style.display = 'flex';
-                showToast(err.message || 'ATS score computation failed.', 'error');
+            // Keywords
+            atsMatched.innerHTML = '';
+            (d.matched_keywords || []).forEach(k => {
+                atsMatched.innerHTML += `<span class="kw-pill hit"><i class="fa-solid fa-check"></i>${k}</span>`;
             });
-        }
+            if (!d.matched_keywords?.length) atsMatched.innerHTML = '<span style="font-size:.8rem;color:var(--text-muted)">None found</span>';
 
-        // Reset ATS scanner for new JD
-        function resetATS() {
-            atsDashboard.style.display = 'none';
+            atsMissing.innerHTML = '';
+            (d.missing_keywords || []).forEach(k => {
+                atsMissing.innerHTML += `<span class="kw-pill miss"><i class="fa-solid fa-xmark"></i>${k}</span>`;
+            });
+            if (!d.missing_keywords?.length) atsMissing.innerHTML = '<span style="font-size:.8rem;color:var(--text-muted)">None missing</span>';
+
+            // Sections audit
+            atsAudit.innerHTML = '';
+            const std = ['Experience','Education','Skills','Projects','Contact Info'];
+            std.forEach(s => {
+                const found = (d.sections_found || []).includes(s);
+                atsAudit.innerHTML += `
+                    <div class="audit-row ${found?'found':'missing'}">
+                        <span>${s}</span>
+                        <i class="fa-solid ${found?'fa-circle-check':'fa-circle-xmark'}"></i>
+                    </div>`;
+            });
+
+            // Tips
+            atsTips.innerHTML = '';
+            (d.tailoring_tips || []).forEach(t => {
+                atsTips.innerHTML += `<li>${t}</li>`;
+            });
+            if (!d.tailoring_tips?.length) atsTips.innerHTML = '<li>No specific changes needed.</li>';
+
+            document.getElementById('ats-status-text').textContent = `ATS Match Score: ${d.score}%`;
+        })
+        .catch(err => {
+            atsLoader.style.display = 'none';
             atsInputSection.style.display = 'flex';
-            jdInput.value = '';
-            atsStatus.textContent = 'Compare CV against job description';
-        }
-    </script>
+            showToast(err.message || 'ATS scoring failed.', 'error');
+        });
+    }
+
+    function resetATS() {
+        atsDashboard.style.display = 'none';
+        atsInputSection.style.display = 'flex';
+        jdInput.value = '';
+        document.getElementById('ats-status-text').textContent = 'Compare your resume against any job description';
+    }
+
+    /* ── Download Report ── */
+    function downloadReport() {
+        if (!isResumeLoaded) return;
+        const content = `ResumeMind AI – Resume Report\n${'='.repeat(40)}\nFile: ${reportData.filename || 'Resume'}\nGenerated: ${new Date().toLocaleString()}\n\nUse the AI Chat to get a full analysis and copy the responses here.`;
+        const blob = new Blob([content], { type:'text/plain' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href     = url;
+        a.download = 'ResumeMind_Report.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Report downloaded!','success');
+    }
+</script>
 </body>
 </html>
